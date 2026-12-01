@@ -154,7 +154,6 @@
      2. NAVIGAREA
      ------------------------------------------------------------------------ */
   const SECTIUNI = [
-    { id: "skills", nume: "Skills" },
     { id: "creatii", nume: "Creații" },
     arataParcurs && { id: "parcurs", nume: "Parcurs" },
     arataExperienta && { id: "experienta", nume: "Experiență" },
@@ -334,27 +333,6 @@
       ].filter((r) => !deCompletat(r.url)),
       cv: { eticheta: "Descarcă CV", iconita: "i-descarca", url: profil.cv },
     };
-  }
-
-  function afiseazaSkills() {
-    $("#grila-skills").innerHTML = skills.length
-      ? skills
-          .map(
-            (skill, i) => `
-        <li data-apare>
-          <article class="placa skill lumina-cursor">
-            <div class="skill__antet">
-              <span class="skill__numar">S${douaCifre(i + 1)}</span>
-              <span class="skill__iconita">${iconita(i % 2 ? "i-unda" : "i-film")}</span>
-            </div>
-            <h3 class="skill__titlu">${text(skill.nume)}</h3>
-            ${curat(skill.detaliu) ? `<p class="skill__detaliu">${text(skill.detaliu)}</p>` : ""}
-            ${unda(i * 2.3 + 1)}
-          </article>
-        </li>`
-          )
-          .join("")
-      : '<li class="gol">Skill-urile se adaugă din admin.</li>';
   }
 
   /* ------------------------------------------------------------------------
@@ -697,7 +675,6 @@
   afiseazaNavigare();
   const durataTotala = afiseazaHero();
   afiseazaBanda();
-  afiseazaSkills();
   afiseazaProiecte();
   afiseazaParcurs();
   afiseazaExperienta();
