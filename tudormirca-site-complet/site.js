@@ -55,9 +55,9 @@
     return String(valoare == null ? "" : valoare).replace(/[&<>"']/g, (c) => inlocuiri[c]);
   }
 
-  // Textul pentru afișare: [DE COMPLETAT] apare ca o etichetă punctată
+  // Textul pentru afișare: un [DE COMPLETAT] rămas din greșeală nu apare pe site
   function text(valoare) {
-    return escapa(valoare).replaceAll(MARCAJ, `<mark class="de-completat">${MARCAJ}</mark>`);
+    return escapa(String(valoare == null ? "" : valoare).replaceAll(MARCAJ, "").trim());
   }
 
   const deCompletat = (valoare) => !valoare || String(valoare).includes(MARCAJ);
@@ -68,9 +68,9 @@
     return `<svg class="iconita" aria-hidden="true"><use href="#${id}"></use></svg>`;
   }
 
-  // Un link care încă are [DE COMPLETAT] nu duce nicăieri: arată doar un mesaj
+  // Un link gol (sau cu [DE COMPLETAT]) nu apare deloc pe site
   function legatura(url, continut, clasa, atribute = "") {
-    if (deCompletat(url)) return `<a class="${clasa}" href="#" data-de-completat ${atribute}>${continut}</a>`;
+    if (deCompletat(url)) return "";
     const extern = /^https?:/.test(url) ? 'target="_blank" rel="noopener"' : "";
     return `<a class="${clasa}" href="${escapa(url)}" ${extern} ${atribute}>${continut}</a>`;
   }
@@ -154,7 +154,6 @@
      2. NAVIGAREA
      ------------------------------------------------------------------------ */
   const SECTIUNI = [
-    { id: "despre", nume: "Despre" },
     { id: "skills", nume: "Skills" },
     { id: "creatii", nume: "Creații" },
     arataParcurs && { id: "parcurs", nume: "Parcurs" },
@@ -166,7 +165,7 @@
     $("#marca-nume").textContent = nume;
     $("#nav-lista").innerHTML = SECTIUNI.map((s) => `<li><a class="nav__link" href="#${s.id}">${s.nume}</a></li>`).join("");
     $("#nav-mobil-lista").innerHTML = SECTIUNI.map(
-      (s, i) => `<li><a href="#${s.id}"><span>${douaCifre(i + 1)}</span>${s.nume}</a></li>`
+      (s) => `<li><a href="#${s.id}">${s.nume}</a></li>`
     ).join("");
 
     const buton = $("#nav-meniu");
@@ -192,8 +191,10 @@
     document.title = `${nume} — Portofoliu`;
     $("#hero-insigna").textContent = `Portofoliu · ${new Date().getFullYear()}`;
     cuvinte($("#hero-titlu"), nume);
-    $("#hero-rol").innerHTML = text(profil.rol || MARCAJ);
-    $("#hero-descriere").innerHTML = text(profil.descriereScurta || "");
+    $("#hero-rol").innerHTML = text(profil.rol);
+    $("#hero-rol").hidden = !curat(profil.rol);
+    $("#hero-descriere").innerHTML = text(profil.descriereScurta);
+    $("#hero-descriere").hidden = !curat(profil.descriereScurta);
 
     // Numele fișierului de proiect din bara studioului
     const fisier = nume.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -256,17 +257,14 @@
     avatarStudio.src = profil.avatar || "assets/avatar.svg";
     avatarStudio.alt = `Portret ${nume}`;
     $("#studio-nume").textContent = nume;
-    $("#studio-rol").innerHTML = text(profil.rol || MARCAJ);
+    $("#studio-rol").innerHTML = text(profil.rol);
+    $("#studio-rol").hidden = !curat(profil.rol);
     const varsta = Number(curat(profil.varsta));
-    const ani = Number(curat(profil.aniExperienta));
-    const textAni = Number.isFinite(ani) && curat(profil.aniExperienta) !== "" ? numara(ani, "an", "ani") : text(profil.aniExperienta || MARCAJ);
-    const faraPrefix = (v) => text(v).replace(/^Facultatea (de |a )?/i, "");
     $("#studio-fisa").innerHTML = [
-      ["Vârstă", Number.isFinite(varsta) && varsta > 0 ? numara(varsta, "an", "ani") : profil.varsta ? text(profil.varsta) : ""],
-      ["Studiez la", universitate.institutie ? text(universitate.institutie) : ""],
-      ["Facultatea", universitate.facultate ? faraPrefix(universitate.facultate) : ""],
-      ["Specialitatea", universitate.specialitate ? text(universitate.specialitate) : ""],
-      ["Experiență", textAni],
+      ["Vârstă", Number.isFinite(varsta) && varsta > 0 ? numara(varsta, "an", "ani") : text(profil.varsta)],
+      ["Studiez la", text(universitate.institutie)],
+      ["Facultatea", text(universitate.facultate)],
+      ["Specialitatea", text(universitate.specialitate)],
     ]
       .filter(([, valoare]) => valoare)
       .map(([eticheta, valoare]) => `<div><dt>${eticheta}</dt><dd>${valoare}</dd></div>`)
@@ -324,37 +322,6 @@
     banda.innerHTML = `<div class="banda__pista" style="--durata-banda:${Math.max(30, elemente.length * 3.2)}s"><div class="banda__grup">${grup}</div><div class="banda__grup">${grup}</div></div>`;
   }
 
-  function afiseazaDespre() {
-    const randuri = Array.isArray(profil.despre) && profil.despre.length ? profil.despre : ["Salut!"];
-    $("#subtitrari").innerHTML = randuri
-      .map((rand, i) => `<li><span class="subtitrari__tc">${timecode((i * 3 + 1) * FPS)}</span><span class="subtitrari__text">${text(rand)}</span></li>`)
-      .join("");
-
-    const avatar = $("#avatar");
-    avatar.src = profil.avatar || "assets/avatar.svg";
-    avatar.alt = `Portret ${nume}`;
-    $("#profil-nume").textContent = nume;
-
-    const ani = Number(curat(profil.aniExperienta));
-    const areAni = Number.isFinite(ani) && curat(profil.aniExperienta) !== "";
-    $("#profil-fisa").innerHTML = [
-      ["Rol", text(profil.rol || MARCAJ)],
-      ["Experiență", areAni ? `${numara(ani, "an", "ani")} experiență` : text(profil.aniExperienta || MARCAJ)],
-    ]
-      .map(([e, v]) => `<div><dt>${e}</dt><dd>${v}</dd></div>`)
-      .join("");
-
-    $("#cifre").innerHTML = [
-      [proiecte.length, proiecte.length === 1 ? "Creație" : "Creații"],
-      [skills.length, "Skills"],
-      [areAni ? ani : null, "Ani experiență"],
-    ]
-      .map(([valoare, eticheta]) => `<li><strong data-numar="${valoare == null ? "" : valoare}">${valoare == null ? "—" : 0}</strong><span>${eticheta}</span></li>`)
-      .join("");
-
-    $("#acum-lucrez").innerHTML = text(profil.acumLucrezLa || MARCAJ);
-  }
-
   function retele() {
     const email = deCompletat(linkuri.email) ? linkuri.email : `mailto:${linkuri.email}`;
     return {
@@ -364,17 +331,9 @@
         { eticheta: "YouTube", iconita: "i-youtube", url: linkuri.youtube },
         { eticheta: "GitHub", iconita: "i-github", url: linkuri.github },
         { eticheta: "Email", iconita: "i-email", url: email },
-      ],
+      ].filter((r) => !deCompletat(r.url)),
       cv: { eticheta: "Descarcă CV", iconita: "i-descarca", url: profil.cv },
     };
-  }
-
-  function afiseazaRetele() {
-    const { lista, cv } = retele();
-    $("#retele").innerHTML =
-      lista
-        .map((r) => `<li>${legatura(r.url, iconita(r.iconita), "buton-rotund", `aria-label="${r.eticheta}" title="${r.eticheta}"`)}</li>`)
-        .join("") + `<li>${legatura(cv.url, `${iconita(cv.iconita)} Descarcă CV`, "buton buton--sticla buton--mic", "download")}</li>`;
   }
 
   function afiseazaSkills() {
@@ -389,7 +348,7 @@
               <span class="skill__iconita">${iconita(i % 2 ? "i-unda" : "i-film")}</span>
             </div>
             <h3 class="skill__titlu">${text(skill.nume)}</h3>
-            <p class="skill__detaliu">${text(skill.detaliu)}</p>
+            ${curat(skill.detaliu) ? `<p class="skill__detaliu">${text(skill.detaliu)}</p>` : ""}
             ${unda(i * 2.3 + 1)}
           </article>
         </li>`
@@ -707,7 +666,8 @@
   function afiseazaContact() {
     const { email, lista, cv } = retele();
     $("#titlu-contact").innerHTML = text(contact.titlu || "Hai să lucrăm împreună");
-    $("#contact-text").innerHTML = text(contact.text || "");
+    $("#contact-text").innerHTML = text(contact.text);
+    $("#contact-text").hidden = !curat(contact.text);
     $("#contact-butoane").innerHTML =
       legatura(email, `Scrie-mi un email ${iconita("i-dreapta")}`, "buton buton--accent") +
       lista
@@ -716,13 +676,15 @@
         .join("");
 
     $("#subsol-nume").textContent = nume;
-    $("#subsol-rol").innerHTML = text(profil.descriereScurta || profil.rol || "");
+    $("#subsol-rol").innerHTML = text(curat(profil.descriereScurta) || profil.rol);
     $("#subsol-navigare").innerHTML =
       SECTIUNI.map((s) => `<li><a href="#${s.id}">${s.nume}</a></li>`).join("") +
       `<li><a href="universitate.html">Universitate</a></li>`;
-    $("#subsol-retele").innerHTML = [...lista, cv]
+    const reteleSubsol = [...lista, cv].filter((r) => !deCompletat(r.url));
+    $("#subsol-retele").innerHTML = reteleSubsol
       .map((r) => `<li>${legatura(r.url, `${iconita(r.iconita)}<span>${r.eticheta}</span>`, "", r === cv ? "download" : "")}</li>`)
       .join("");
+    $("#subsol-retele").parentElement.hidden = !reteleSubsol.length;
     $("#an-curent").textContent = new Date().getFullYear();
     $("#subsol-copyright").textContent = nume;
     $("#tc-final").textContent = timecode(60 * FPS);
@@ -735,19 +697,11 @@
   afiseazaNavigare();
   const durataTotala = afiseazaHero();
   afiseazaBanda();
-  afiseazaDespre();
-  afiseazaRetele();
   afiseazaSkills();
   afiseazaProiecte();
   afiseazaParcurs();
   afiseazaExperienta();
   afiseazaContact();
-
-  // Numerele secțiunilor („04 — Parcurs”) urmează ordinea celor vizibile
-  SECTIUNI.forEach((sectiune, i) => {
-    const numar = document.querySelector(`#${sectiune.id} .sectiune__numar`);
-    if (numar) numar.textContent = numar.textContent.replace(/^\d+/, douaCifre(i + 1));
-  });
 
   // Titlurile de secțiune, despărțite în cuvinte
   $$(".titlu-split").forEach((titlu) => cuvinte(titlu, titlu.textContent));
@@ -950,62 +904,10 @@
   /* ------------------------------------------------------------------------
      13. CIFRELE CARE CRESC, SUBTITRĂRILE, CAPUL DE REDARE
      ------------------------------------------------------------------------ */
-  function cresteCifrele() {
-    $$("#cifre strong[data-numar]").forEach((element) => {
-      const tinta = Number(element.dataset.numar);
-      if (!element.dataset.numar || !Number.isFinite(tinta)) return;
-      if (miscareRedusa) {
-        element.textContent = tinta;
-        return;
-      }
-      const start = performance.now();
-      const durata = 1400;
-      (function pas(acum) {
-        const p = limita((acum - start) / durata);
-        element.textContent = Math.round(tinta * (1 - Math.pow(1 - p, 4)));
-        if (p < 1) requestAnimationFrame(pas);
-      })(start);
-    });
-  }
-
   // Bucle care rulează doar cât timp elementul lor se vede
   function candSeVede(element, pornit, oprit) {
     if (!("IntersectionObserver" in window)) return pornit();
     new IntersectionObserver(([intrare]) => (intrare.isIntersecting ? pornit() : oprit && oprit()), { threshold: 0.05 }).observe(element);
-  }
-
-  let cifreCrescute = false;
-  candSeVede($("#cifre"), () => {
-    if (cifreCrescute) return;
-    cifreCrescute = true;
-    setTimeout(cresteCifrele, 250);
-  });
-
-  // Subtitrările se aprind pe rând, ca într-un player
-  const randuri = $$("#subtitrari li");
-  const tcSubtitrari = $("#subtitrari-tc");
-  let indexRand = 0;
-  let cronometruRanduri = 0;
-  function urmatorulRand() {
-    randuri.forEach((r, i) => r.classList.toggle("activ", i === indexRand));
-    tcSubtitrari.textContent = timecode((indexRand * 3 + 1) * FPS);
-    indexRand = (indexRand + 1) % randuri.length;
-  }
-  if (randuri.length) {
-    if (miscareRedusa) randuri.forEach((r) => r.classList.add("activ"));
-    else
-      candSeVede(
-        $(".placa--subtitrari"),
-        () => {
-          if (cronometruRanduri) return;
-          urmatorulRand();
-          cronometruRanduri = setInterval(urmatorulRand, 2600);
-        },
-        () => {
-          clearInterval(cronometruRanduri);
-          cronometruRanduri = 0;
-        }
-      );
   }
 
   // Capul de redare parcurge timeline-ul studioului, iar timecode-ul curge

@@ -11,10 +11,7 @@
 
    Reguli simple:
    - Textele stau între ghilimele: "așa". Fiecare element se termină cu virgulă.
-   - Tot ce conține [DE COMPLETAT] apare pe site într-o etichetă punctată,
-     ca să vezi ușor ce mai ai de scris.
-   - Un link care conține încă [DE COMPLETAT] nu duce nicăieri: la click
-     afișează doar un mesaj scurt. Devine link real când pui adresa corectă.
+   - Un câmp lăsat gol ("") nu apare pe site: nici text, nici link.
    - Pe site apar automat: numărul de creații, lista de categorii, culorile
      categoriilor și timecode-urile IN/OUT. Pe acestea nu le scrii.
    - Secțiunile noi (parcurs, cursuri, platforme) apar pe site și dacă ai
@@ -40,11 +37,11 @@ const DATE = {
   profil: {
     nume: "Tudor Mirca",
     initiale: "TM", // apar în pătratul din stânga sus
-    rol: "[DE COMPLETAT]", // ex: "Video editor", "Designer", "Developer"
-    aniExperienta: "[DE COMPLETAT]", // pune doar numărul, ex: 5
+    rol: "", // ex: "Video editor", "Designer", "Developer"
+    aniExperienta: "", // pune doar numărul, ex: 5
     varsta: 20, // doar numărul; apare în fișa din studio ca „20 de ani”
-    avatar: "assets/avatar.svg", // înlocuiește cu poza ta, ex: "assets/tudor.jpg"
-    descriereScurta: "[DE COMPLETAT] O propoziție despre ce faci și pentru cine.",
+    avatar: "assets/tudor.jpg", // înlocuiește cu poza ta, ex: "assets/tudor.jpg"
+    descriereScurta: "Keep moving. Munca de azi construiește încrederea de mâine.",
 
     // Ecranul mare de sus. Pune o imagine 16:9, ex: un cadru din showreel.
     showreel: {
@@ -58,17 +55,12 @@ const DATE = {
     },
 
     // Blocul „Despre mine”: fiecare rând apare ca o subtitrare separată.
-    despre: [
-      "Salut, sunt Tudor.",
-      "[DE COMPLETAT] Ce faci, pe scurt.",
-      "[DE COMPLETAT] Ce îți place să creezi.",
-      "[DE COMPLETAT] Cu cine vrei să lucrezi.",
-    ],
+    despre: ["Salut, sunt Tudor."],
 
-    acumLucrezLa: "[DE COMPLETAT]", // apare în footer
+    acumLucrezLa: "", // apare în footer
 
     // Pune fișierul în assets/ și scrie aici calea, ex: "assets/cv-tudor.pdf"
-    cv: "[DE COMPLETAT]",
+    cv: "",
   },
 
   /* ------------------------------------------------------------------------
@@ -76,10 +68,11 @@ const DATE = {
      La email scrii doar adresa, ex: "nume@exemplu.ro"
      ------------------------------------------------------------------------ */
   linkuri: {
-    instagram: "[DE COMPLETAT]",
-    youtube: "[DE COMPLETAT]",
-    github: "[DE COMPLETAT]",
-    email: "[DE COMPLETAT]",
+    // Un link gol nu apare pe site. Completează-l când vrei să apară.
+    instagram: "",
+    youtube: "",
+    github: "",
+    email: "",
   },
 
   /* ------------------------------------------------------------------------
@@ -87,7 +80,7 @@ const DATE = {
      ------------------------------------------------------------------------ */
   contact: {
     titlu: "Hai să lucrăm împreună",
-    text: "[DE COMPLETAT] Spune ce fel de proiecte cauți și cum preferi să fii contactat.",
+    text: "Ai un proiect de video, design sau web? Scrie-mi și găsim împreună forma potrivită.",
   },
 
   /* ------------------------------------------------------------------------
@@ -133,64 +126,49 @@ const DATE = {
      ------------------------------------------------------------------------ */
   proiecte: [
     {
-      titlu: "Creația 1 [DE COMPLETAT]",
-      categorie: "Fotografie",
-      taguri: ["Skill 1", "Skill 2"],
-      data: "[DE COMPLETAT]",
-      imagine: "assets/proiect-1.svg",
-      alt: "Cadru abstract cu o șosea care se pierde spre un orizont luminos, noaptea",
-      descriere: "[DE COMPLETAT] Ce ai creat, cu ce și ce poveste are.",
-      linkuri: [{ text: "Vezi creația", url: "[DE COMPLETAT]" }],
-    },
-    {
-      titlu: "Creația 2 [DE COMPLETAT]",
+      titlu: "16 Zile. 16 Voci.",
       categorie: "Design",
-      taguri: ["Skill 3"],
-      data: "[DE COMPLETAT]",
-      imagine: "assets/proiect-2.svg",
-      alt: "Cadru abstract cu valuri desenate din linii pe fundal turcoaz",
-      descriere: "[DE COMPLETAT] Ce ai creat, cu ce și ce poveste are.",
-      linkuri: [{ text: "Vezi creația", url: "[DE COMPLETAT]" }],
+      taguri: ["Graphic Design", "Content Creation"],
+      data: "Nov 2026",
+      imagine: "16voci16zile/img/og.jpg",
+      alt: "Bannerul expoziției 16 Zile. 16 Voci.: titlul mare pe alb și trei portrete alb-negru",
+      descriere: "Bannerul expoziției de fotografie „16 Zile. 16 Voci.”, din campania națională de 16 zile de activism împotriva violenței în bază de gen.",
+      linkuri: [
+        {
+          text: "Deschide în Figma",
+          url: "https://www.figma.com/design/HKoJRNqQZ0h4Sj5lxjvmJm/16-Zile.-16-Voci.-%E2%80%94-banner?node-id=0-1",
+        },
+      ],
     },
     {
-      titlu: "Creația 3 [DE COMPLETAT]",
-      categorie: "Video",
-      taguri: ["Skill 4", "Skill 5"],
-      data: "[DE COMPLETAT]",
-      imagine: "assets/proiect-3.svg",
-      alt: "Cadru abstract cu siluete de clădiri și ferestre aprinse la amurg",
-      descriere: "[DE COMPLETAT] Ce ai creat, cu ce și ce poveste are.",
-      linkuri: [{ text: "Vezi creația", url: "[DE COMPLETAT]" }],
-    },
-    {
-      titlu: "Creația 4 [DE COMPLETAT]",
-      categorie: "Fotografie",
-      taguri: ["Skill 1", "Skill 6"],
-      data: "[DE COMPLETAT]",
-      imagine: "assets/proiect-4.svg",
-      alt: "Cadru abstract cu un soare mare deasupra unor dealuri suprapuse",
-      descriere: "[DE COMPLETAT] Ce ai creat, cu ce și ce poveste are.",
-      linkuri: [{ text: "Vezi creația", url: "[DE COMPLETAT]" }],
-    },
-    {
-      titlu: "Creația 5 [DE COMPLETAT]",
+      titlu: "Evadarea · paletă cromatică",
       categorie: "Design",
-      taguri: ["Skill 2", "Skill 3"],
-      data: "[DE COMPLETAT]",
-      imagine: "assets/proiect-5.svg",
-      alt: "Cadru abstract cu o undă audio verde pe fundal întunecat",
-      descriere: "[DE COMPLETAT] Ce ai creat, cu ce și ce poveste are.",
-      linkuri: [{ text: "Vezi creația", url: "[DE COMPLETAT]" }],
+      taguri: ["Graphic Design", "Color Grading"],
+      data: "2026",
+      imagine: "assets/proiect-evadarea.svg",
+      alt: "Copertă cu titlul Evadarea și cele șase culori ale paletei, de la bleumarin la portocaliu",
+      descriere: "Laborator 6. Afișul „Evadarea”, construit pe o paletă cromatică proprie de șase culori: bleumarin, albastru și portocaliul focului.",
+      linkuri: [
+        {
+          text: "Deschide în Figma",
+          url: "https://www.figma.com/design/G2PJyOSt7ObDK4MT4hlug9/Laborator-6-%E2%80%93-Palet%C4%83-cromatic%C4%83-%E2%80%93-Evadarea?node-id=0-1",
+        },
+      ],
     },
     {
-      titlu: "Creația 6 [DE COMPLETAT]",
-      categorie: "Video",
-      taguri: ["Skill 4"],
-      data: "[DE COMPLETAT]",
-      imagine: "assets/proiect-6.svg",
-      alt: "Cadru abstract cu lumini rotunde, neclare, violet și roz",
-      descriere: "[DE COMPLETAT] Ce ai creat, cu ce și ce poveste are.",
-      linkuri: [{ text: "Vezi creația", url: "[DE COMPLETAT]" }],
+      titlu: "Bicicleta roșie: un an în oraș",
+      categorie: "Design",
+      taguri: ["Web Design", "UI/UX Design"],
+      data: "2026",
+      imagine: "assets/proiect-bicicleta.svg",
+      alt: "Copertă cu titlul Bicicleta roșie: un an în oraș, pe fundal crem",
+      descriere: "Laborator 14. Machetă de pagină pentru povestea „Bicicleta roșie: un an în oraș”: text și ilustrații așezate într-o singură pagină lungă.",
+      linkuri: [
+        {
+          text: "Deschide în Figma",
+          url: "https://www.figma.com/design/j7hQ7CXQPTOdIhcJu9mjya/Untitled",
+        },
+      ],
     },
   ],
 
@@ -199,12 +177,16 @@ const DATE = {
      Click pe card = arată proiectele care au acel skill în „taguri”.
      ------------------------------------------------------------------------ */
   skills: [
-    { nume: "Skill 1", detaliu: "[DE COMPLETAT]" },
-    { nume: "Skill 2", detaliu: "[DE COMPLETAT]" },
-    { nume: "Skill 3", detaliu: "[DE COMPLETAT]" },
-    { nume: "Skill 4", detaliu: "[DE COMPLETAT]" },
-    { nume: "Skill 5", detaliu: "[DE COMPLETAT]" },
-    { nume: "Skill 6", detaliu: "[DE COMPLETAT]" },
+    { nume: "AI-Powered Workflows", detaliu: "Folosesc AI ca să lucrez mai repede, de la idee la rezultat." },
+    { nume: "Video Editing", detaliu: "Montaj cu ritm, de la clipuri scurte la povești întregi." },
+    { nume: "Web Design", detaliu: "Pagini clare, care arată bine și se citesc ușor." },
+    { nume: "Graphic Design", detaliu: "Afișe, bannere și postări cu o idee limpede." },
+    { nume: "Color Grading", detaliu: "Culori care dau fiecărui cadru atmosfera potrivită." },
+    { nume: "Sound Design", detaliu: "Sunetul care face imaginea să prindă viață." },
+    { nume: "Content Creation", detaliu: "Conținut pentru rețele, gândit pentru publicul lui." },
+    { nume: "Responsive Design", detaliu: "Interfețe care funcționează pe orice ecran." },
+    { nume: "UI/UX Design", detaliu: "Ecrane gândite pentru oamenii care le folosesc." },
+    { nume: "3D Modeling", detaliu: "Modele și scene 3D în Blender." },
   ],
 
   /* ------------------------------------------------------------------------
@@ -300,7 +282,7 @@ const DATE = {
       nume: "Instagram · FJȘC USM",
       rol: "Administrator",
       descriere: "Gestionez pagina de Instagram a Facultății de Jurnalism și Științe ale Comunicării.",
-      url: "[DE COMPLETAT]",
+      url: "",
       iconita: "instagram",
     },
   ],
@@ -311,26 +293,7 @@ const DATE = {
      ------------------------------------------------------------------------ */
   arataExperienta: false,
 
-  experienta: [
-    {
-      perioada: "[DE COMPLETAT]",
-      rol: "Rol [DE COMPLETAT]",
-      companie: "Companie [DE COMPLETAT]",
-      descriere: "[DE COMPLETAT] Ce ai făcut aici și ce ai reușit.",
-    },
-    {
-      perioada: "[DE COMPLETAT]",
-      rol: "Rol [DE COMPLETAT]",
-      companie: "Companie [DE COMPLETAT]",
-      descriere: "[DE COMPLETAT] Ce ai făcut aici și ce ai reușit.",
-    },
-    {
-      perioada: "[DE COMPLETAT]",
-      rol: "Rol [DE COMPLETAT]",
-      companie: "Companie [DE COMPLETAT]",
-      descriere: "[DE COMPLETAT] Ce ai făcut aici și ce ai reușit.",
-    },
-  ],
+  experienta: [],
 
   /* ========================================================================
      UNIVERSITATE — conținutul paginii universitate.html
@@ -339,15 +302,15 @@ const DATE = {
     institutie: "Universitatea de Stat din Moldova",
     facultate: "Facultatea de Jurnalism și Științe ale Comunicării",
     specialitate: "Producție multimedia",
-    ciclu: "Licență [DE COMPLETAT]", // ex: "Licență", "Master"
-    descriere: "[DE COMPLETAT] Ce studiezi, pe scurt, și ce te interesează cel mai mult.",
-    site: "[DE COMPLETAT]", // adresa site-ului universității, ex: "https://usm.md"
+    ciclu: "Licență", // ex: "Licență", "Master"
+    descriere: "Studiez producția multimedia: video, foto, sunet și design pentru media digitală, legate de jurnalism.",
+    site: "https://usm.md", // adresa site-ului universității, ex: "https://usm.md"
 
     // Anul în care ai început și câți ani durează studiile. Din ele se
     // calculează automat semestrele (sep–ian și feb–iun), anul și semestrul
     // în care ești acum și progresul de pe timeline.
-    anInceput: "2025 [DE COMPLETAT]",
-    aniStudiu: "3 [DE COMPLETAT]",
+    anInceput: "2026",
+    aniStudiu: "3",
 
     // Imaginea mare de sus (16:9). Pune o poză cu universitatea, ex: "assets/usm.jpg"
     imagine: "assets/universitate.svg",
@@ -379,9 +342,9 @@ const DATE = {
     materiale: [
       {
         titlu: "Omul care aleargă · Ruta Nr. 20",
-        materie: "[DE COMPLETAT]",
+        materie: "",
         tip: "Prezentare",
-        semestru: 3,
+        semestru: 1,
         data: "Nov 2026",
         descriere:
           "Prezentare despre procesul creativ, de la idee la rezultat, pe un proiect propriu: un traseu de alergare de 20 km prin Chișinău care desenează pe hartă silueta unui om care aleargă (GPS art). Alergat pe 20.11.2026, în 2h 9m.",
@@ -394,7 +357,7 @@ const DATE = {
         titlu: "Camera de producție și accesorii adiționale",
         materie: "Mijloace tehnice în multimedia",
         tip: "Prezentare",
-        semestru: 3,
+        semestru: 1,
         data: "Nov 2026",
         descriere:
           "Prezentare interactivă cu o cameră 3D modelată în Blender: componentele camerei de producție, accesoriile, configurațiile tipice și drumul imaginii prin cameră. Tema 5.1.",
@@ -405,69 +368,13 @@ const DATE = {
       },
       {
         titlu: "Șase măști — storyboard",
-        materie: "Materia 3 [DE COMPLETAT]",
+        materie: "",
         tip: "Proiect",
-        semestru: 3,
+        semestru: 1,
         data: "Nov 2026",
         descriere:
           "Scurtmetraj despre un reality show cu șase concurenți care joacă rolurile cerute de societate. Doar Mihai rămâne el însuși. Mesajul: câștigi atunci când nu mai joci un rol pentru alții.",
-        fisier: "[DE COMPLETAT]",
         taguri: ["Storyboard", "Scurtmetraj"],
-        linkuri: [{ text: "Vezi storyboard-ul", url: "[DE COMPLETAT]" }],
-      },
-      {
-        titlu: "Proiect video [DE COMPLETAT]",
-        materie: "Materia 3 [DE COMPLETAT]",
-        tip: "Video",
-        semestru: 3,
-        data: "[DE COMPLETAT]",
-        descriere: "[DE COMPLETAT] Ce ai făcut și ce ai învățat.",
-        linkuri: [{ text: "Vezi pe YouTube", url: "[DE COMPLETAT]" }],
-      },
-      {
-        titlu: "Prezentare [DE COMPLETAT]",
-        materie: "Materia 2 [DE COMPLETAT]",
-        tip: "Prezentare",
-        semestru: 2,
-        data: "[DE COMPLETAT]",
-        descriere: "[DE COMPLETAT] Despre ce a fost prezentarea.",
-        fisier: "[DE COMPLETAT]",
-      },
-      {
-        titlu: "Certificat [DE COMPLETAT]",
-        materie: "Materia 2 [DE COMPLETAT]",
-        tip: "Certificat",
-        semestru: 2,
-        data: "[DE COMPLETAT]",
-        descriere: "[DE COMPLETAT] Pentru ce l-ai primit.",
-        fisier: "[DE COMPLETAT]",
-      },
-      {
-        titlu: "Notițe de curs [DE COMPLETAT]",
-        materie: "Materia 2 [DE COMPLETAT]",
-        tip: "Notițe",
-        semestru: 2,
-        data: "[DE COMPLETAT]",
-        descriere: "[DE COMPLETAT] Ce conțin notițele.",
-        fisier: "[DE COMPLETAT]",
-      },
-      {
-        titlu: "Referat [DE COMPLETAT]",
-        materie: "Materia 1 [DE COMPLETAT]",
-        tip: "Document",
-        semestru: 1,
-        data: "[DE COMPLETAT]",
-        descriere: "[DE COMPLETAT] Tema referatului.",
-        fisier: "[DE COMPLETAT]",
-      },
-      {
-        titlu: "Link util [DE COMPLETAT]",
-        materie: "Materia 1 [DE COMPLETAT]",
-        tip: "Link",
-        semestru: 1,
-        data: "[DE COMPLETAT]",
-        descriere: "[DE COMPLETAT] De ce e util.",
-        linkuri: [{ text: "Deschide linkul", url: "[DE COMPLETAT]" }],
       },
     ],
   },

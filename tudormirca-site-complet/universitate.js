@@ -28,9 +28,9 @@
     return String(valoare ?? "").replace(/[&<>"']/g, (caracter) => inlocuiri[caracter]);
   }
 
-  // Pune [DE COMPLETAT] într-o etichetă vizibilă
+  // Un [DE COMPLETAT] rămas din greșeală nu apare pe site
   function text(valoare) {
-    return escapa(valoare).replaceAll(MARCAJ, `<mark class="de-completat">${MARCAJ}</mark>`);
+    return escapa(String(valoare ?? "").replaceAll(MARCAJ, "").trim());
   }
 
   const faraMarcaj = (valoare) => String(valoare ?? "").replaceAll(MARCAJ, "").trim();
@@ -282,7 +282,7 @@
     const randuri = [
       ["Facultate", text(U.facultate)],
       ["Specialitate", text(U.specialitate)],
-      ["Perioadă", `${perioada}${perioadaDeCompletat ? ` <mark class="de-completat">${MARCAJ}</mark>` : ""}`],
+      ["Perioadă", `${perioada}`],
     ];
     $("#carnet-randuri").innerHTML = randuri.map(([nume, valoare]) => `<div><dt class="eticheta">${nume}</dt><dd>${valoare}</dd></div>`).join("");
     $("#studii-descriere").innerHTML = text(U.descriere);

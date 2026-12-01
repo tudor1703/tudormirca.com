@@ -3083,3 +3083,8 @@ main:focus {
     transform: translateX(-50%);
   }
 }
+
+/* Elementele ascunse din script (câmpuri goale) nu ocupă loc */
+[hidden] {
+  display: none !important;
+}

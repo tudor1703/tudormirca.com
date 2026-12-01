@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap">
 
   <!-- ?v=... obligă browserele să ia versiunea nouă. Schimbă numărul când modifici fișierul. -->
-  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="site.css?v=4">
   <link rel="stylesheet" href="intro.css?v=2">
 
   <!-- data.js primul: celelalte scripturi citesc conținutul din el -->
   <script src="data.js" defer></script>
   <script src="intro.js?v=2" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
-  <script src="site.js?v=2" defer></script>
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <a class="sari-la-continut" href="#continut">Sari la conținut</a>
@@ -201,42 +201,9 @@
       <div class="banda" id="banda"></div>
     </section>
 
-    <!-- DESPRE MINE -->
-    <section class="sectiune" id="despre" aria-labelledby="titlu-despre">
-      <header class="sectiune__antet">
-        <p class="sectiune__numar" data-apare>01 — Despre mine</p>
-        <h2 id="titlu-despre" class="titlu-split">Povestea, cadru cu cadru</h2>
-      </header>
-      <div class="bento">
-        <article class="placa placa--subtitrari" data-apare>
-          <div class="placa__antet"><span class="eticheta">Subtitrări</span><span class="placa__tc" id="subtitrari-tc">00:00:00:00</span></div>
-          <ol class="subtitrari" id="subtitrari"></ol>
-        </article>
-        <article class="placa placa--profil" data-apare>
-          <img id="avatar" src="assets/avatar.svg" alt="" width="120" height="120">
-          <div>
-            <p class="placa__nume" id="profil-nume"></p>
-            <dl class="fisa" id="profil-fisa"></dl>
-          </div>
-        </article>
-        <article class="placa placa--cifre" data-apare>
-          <ul class="cifre" id="cifre"></ul>
-        </article>
-        <article class="placa placa--acum" data-apare>
-          <span class="eticheta"><span class="rec" aria-hidden="true"></span>Acum lucrez la</span>
-          <p class="acum__text" id="acum-lucrez"></p>
-        </article>
-        <article class="placa placa--retele" data-apare>
-          <span class="eticheta">Găsește-mă pe</span>
-          <ul class="retele" id="retele"></ul>
-        </article>
-      </div>
-    </section>
-
     <!-- SKILLS -->
     <section class="sectiune" id="skills" aria-labelledby="titlu-skills">
       <header class="sectiune__antet">
-        <p class="sectiune__numar" data-apare>02 — Skills</p>
         <h2 id="titlu-skills" class="titlu-split">Ce aduc într-un proiect</h2>
       </header>
       <ul class="skills" id="grila-skills"></ul>
@@ -246,7 +213,6 @@
     <section class="sectiune" id="creatii" aria-labelledby="titlu-proiecte">
       <header class="sectiune__antet sectiune__antet--rand">
         <div>
-          <p class="sectiune__numar" data-apare>03 — Creații</p>
           <h2 id="titlu-proiecte" class="titlu-split">Creații de ale mele</h2>
         </div>
         <div class="filtre" id="filtre" role="group" aria-label="Filtrează creațiile" data-apare></div>
@@ -257,7 +223,6 @@
     <!-- PARCURS: studii, organizații, cursuri, platforme -->
     <section class="sectiune" id="parcurs" aria-labelledby="titlu-parcurs">
       <header class="sectiune__antet">
-        <p class="sectiune__numar" data-apare>04 — Parcurs</p>
         <h2 id="titlu-parcurs" class="titlu-split">Unde învăț și cresc</h2>
       </header>
       <div class="experienta" id="parcurs-linie">
@@ -271,7 +236,6 @@
     <!-- EXPERIENȚĂ (ascunsă cât timp data.js are arataExperienta: false) -->
     <section class="sectiune" id="experienta" aria-labelledby="titlu-experienta">
       <header class="sectiune__antet">
-        <p class="sectiune__numar" data-apare>05 — Experiență</p>
         <h2 id="titlu-experienta" class="titlu-split">Pe unde am lucrat</h2>
       </header>
       <div class="experienta">
@@ -284,7 +248,6 @@
     <section class="sectiune sectiune--contact" id="contact" aria-labelledby="titlu-contact">
       <div class="contact" data-apare>
         <div class="contact__eclipsa" aria-hidden="true"></div>
-        <p class="sectiune__numar">06 — Contact</p>
         <h2 class="contact__titlu" id="titlu-contact"></h2>
         <p class="contact__text" id="contact-text"></p>
         <div class="contact__butoane" id="contact-butoane"></div>
