@@ -395,7 +395,7 @@ const DATE = {
     materiale: [
       {
         titlu: "Omul care aleargă · Ruta Nr. 20",
-        materie: "",
+        materie: "Gândire și scriere creativă în multimedia",
         tip: "Prezentare",
         semestru: 1,
         data: "Nov 2026",
@@ -418,16 +418,6 @@ const DATE = {
         alt: "Cameră de producție echipată cu matte box, follow focus, monitor și microfon",
         taguri: ["3D", "Blender", "Tema 5.1"],
         linkuri: [{ text: "Deschide prezentarea 3D", url: "universitate/camera-productie/" }],
-      },
-      {
-        titlu: "Șase măști — storyboard",
-        materie: "",
-        tip: "Proiect",
-        semestru: 1,
-        data: "Nov 2026",
-        descriere:
-          "Scurtmetraj despre un reality show cu șase concurenți care joacă rolurile cerute de societate. Doar Mihai rămâne el însuși. Mesajul: câștigi atunci când nu mai joci un rol pentru alții.",
-        taguri: ["Storyboard", "Scurtmetraj"],
       },
     ],
   },
