@@ -339,6 +339,59 @@ const DATE = {
          taguri     opțional: cuvinte-cheie, se găsesc și prin căutare
          linkuri    opțional: butoane în plus, ca la proiecte
        ---------------------------------------------------------------------- */
+    // Materiile din planul de studii (din dosarul studentului USM).
+    // Apar pe pagina Universitate la „Materii”, chiar dacă nu au încă materiale.
+    materii: [
+      {
+        nume: "Bazele design-ului",
+        profesor: "Gabriela Cebotar",
+        semestru: 1,
+        forme: ["Curs", "Seminar"],
+        descriere: "Limbajul vizual, compoziția, culoarea, tipografia și identitatea de brand.",
+      },
+      {
+        nume: "Bazele sunetului",
+        profesor: "Mihail Bacalov",
+        semestru: 1,
+        forme: ["Curs", "Seminar"],
+        descriere: "Psihoacustică, formate analog și digital, DAW, interfețe audio, ton și timbru.",
+      },
+      {
+        nume: "Gândire și scriere creativă în multimedia",
+        profesor: "Laura Tugarev",
+        semestru: 1,
+        forme: ["Curs", "Seminar"],
+        descriere: "Procesul creativ, scriere persuasivă și proiecte reale, ca campania „16 zile, 16 voci”.",
+      },
+      {
+        nume: "Mijloace tehnice în multimedia",
+        profesor: "Sergiu Pascaru",
+        semestru: 1,
+        forme: ["Curs", "Seminar", "Laborator"],
+        descriere: "Echipamentele de producție video, camera de studio, accesoriile și montajul.",
+      },
+      {
+        nume: "Managementul experienței",
+        profesor: "Eugen Boico",
+        semestru: 1,
+        forme: ["Laborator"],
+        descriere: "Experiența clientului (CX), identitatea unui start-up și studiul de piață.",
+      },
+      {
+        nume: "Limba străină pentru comunicare",
+        profesor: "Anastasia Ivanov",
+        semestru: 1,
+        forme: ["Seminar"],
+        descriere: "Engleză pentru media: presă, televiziune, publicitate și scriere profesională.",
+      },
+      {
+        nume: "Educație fizică",
+        profesor: "Tudor Goncear",
+        semestru: 1,
+        forme: ["Seminar"],
+        descriere: "Antrenamente de cardio și dezvoltare fizică generală.",
+      },
+    ],
     materiale: [
       {
         titlu: "Omul care aleargă · Ruta Nr. 20",

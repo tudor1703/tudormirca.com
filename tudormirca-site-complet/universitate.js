@@ -202,11 +202,23 @@
   // Semestrele care apar în materiale dar nu sunt în calendar (ex: semestrul 9)
   const semestreInPlus = [...new Set(materiale.map((m) => m.semestru).filter((n) => n && n > semestre.length))].sort((a, b) => a - b);
 
-  // Materiile, în ordinea în care apar
+  // Materiile: întâi cele din planul de studii (data.js → universitate.materii),
+  // apoi cele care apar doar în materiale
   const materii = new Map();
+  (Array.isArray(U.materii) ? U.materii : []).forEach((m) => {
+    if (!areValoare(m.nume)) return;
+    materii.set(normalizeaza(m.nume), {
+      nume: m.nume,
+      profesor: m.profesor,
+      forme: Array.isArray(m.forme) ? m.forme : [],
+      descriere: m.descriere,
+      materiale: [],
+      semestre: new Set(m.semestru ? [Number(m.semestru)] : []),
+    });
+  });
   materiale.forEach((material) => {
     const cheie = normalizeaza(faraMarcaj(material.materie)) || material.materie;
-    if (!materii.has(cheie)) materii.set(cheie, { nume: material.materie, materiale: [], semestre: new Set() });
+    if (!materii.has(cheie)) materii.set(cheie, { nume: material.materie, forme: [], materiale: [], semestre: new Set() });
     const materie = materii.get(cheie);
     materie.materiale.push(material);
     if (material.semestru) materie.semestre.add(material.semestru);
@@ -605,22 +617,27 @@
         const peTip = new Map();
         materie.materiale.forEach((m) => peTip.set(m.tip, (peTip.get(m.tip) || 0) + 1));
         const semestreText = [...materie.semestre].sort((a, b) => a - b).map((n) => `S${n}`).join(", ");
-        const tipuriText = [...peTip.keys()].map((tip) => faraMarcaj(tip.nume)).join(", ");
+        const areMateriale = materie.materiale.length > 0;
         const bara = [...peTip.entries()]
           .map(([tip, numar]) => `<span style="flex-grow: ${numar}; --culoare: ${tip.culoare}"></span>`)
           .join("");
-        return `
-        <li>
-          <button class="card materie" type="button" data-filtru="${escapa(faraMarcaj(materie.nume))}">
+        const detalii = [
+          areValoare(materie.profesor) ? escapa(materie.profesor) : "",
+          materie.forme.length ? escapa(materie.forme.join(", ")) : "",
+          areMateriale ? numara(materie.materiale.length, "material", "materiale") : "",
+        ].filter(Boolean);
+        const interior = `
             <span class="card__antet">
               <span>M${douaCifre(i + 1)}${semestreText ? ` · ${semestreText}` : ""}</span>
-              <span class="card__actiune" aria-hidden="true">Vezi materialele</span>
+              ${areMateriale ? '<span class="card__actiune" aria-hidden="true">Vezi materialele</span>' : ""}
             </span>
             <span class="card__titlu">${text(materie.nume)}</span>
-            <span class="card__detaliu">${numara(materie.materiale.length, "material", "materiale")} · ${escapa(tipuriText)}</span>
-            <span class="bara-tipuri" aria-hidden="true">${bara}</span>
-          </button>
-        </li>`;
+            ${areValoare(materie.descriere) ? `<span class="materie__descriere">${text(materie.descriere)}</span>` : ""}
+            <span class="card__detaliu">${detalii.join(" · ")}</span>
+            <span class="bara-tipuri${areMateriale ? "" : " bara-tipuri--goala"}" aria-hidden="true">${bara}</span>`;
+        return areMateriale
+          ? `<li><button class="card materie" type="button" data-filtru="${escapa(faraMarcaj(materie.nume))}">${interior}</button></li>`
+          : `<li><div class="card materie materie--fara-materiale">${interior}</div></li>`;
       })
       .join("");
 
