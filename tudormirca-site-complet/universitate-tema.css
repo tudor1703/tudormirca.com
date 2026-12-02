@@ -514,3 +514,344 @@ body::before {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   STILUL PAGINII PRINCIPALE, PÂNĂ LA CAPĂT
+   Antetul devine pastila plutitoare de pe index.html, textul folosește
+   Space Grotesk (mono rămâne doar pentru etichete și timecode-uri), iar
+   culorile reci sunt înlocuite de lumina caldă portocalie.
+   ========================================================================== */
+:root {
+  --antet: 92px; /* pastila (62px) + distanța de sus */
+  --latime-pagina: 1240px;
+}
+
+/* ---------- Antetul: pastila plutitoare --------------------------------- */
+.antet {
+  position: sticky;
+  top: 14px;
+  z-index: 30;
+  width: min(var(--latime-pagina), 100% - 2 * var(--margine));
+  margin: 14px auto 0;
+  border: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.antet--derulat {
+  background: transparent;
+}
+
+.antet__rand {
+  gap: 10px;
+  height: 62px;
+  padding: 0 10px 0 14px;
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  background: rgba(10, 11, 15, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.antet--derulat .antet__rand {
+  border-color: var(--linie-tare);
+  background: rgba(10, 11, 15, 0.78);
+}
+
+/* Semnul: același cerc cu „play” ca pe pagina principală */
+.marca {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.marca:hover {
+  transform: rotate(-90deg);
+}
+
+.marca__semn,
+.marca__semn svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.antet__nume {
+  font-family: var(--font-titlu);
+  letter-spacing: -0.01em;
+}
+
+.antet__fisier {
+  display: none;
+}
+
+/* Secțiunile paginii: linkuri-pastilă în mijlocul antetului */
+.antet .pagina {
+  display: block;
+  flex: 1 1 auto;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.antet .pagina__tc,
+.antet .cap-redare {
+  display: none;
+}
+
+.antet .pagina__pista {
+  padding: 0;
+  background: none;
+}
+
+.antet #lista-sectiuni {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  height: auto;
+}
+
+.antet .sectiune-link {
+  position: relative;
+  height: auto;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-gri);
+  font-family: var(--font-titlu);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.antet .sectiune-link:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+.antet .sectiune-link[aria-current] {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+/* Linioara portocalie de sub secțiunea activă, ca pe index */
+.antet .sectiune-link[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 16px;
+  height: 2px;
+  margin-left: -8px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.taburi {
+  margin-left: 0;
+}
+
+.taburi__link {
+  font-weight: 500;
+}
+
+.taburi__link[aria-current="page"] {
+  background: linear-gradient(140deg, #ff9a5e, #ff5a1a 60%, #e2420a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 20px -8px var(--accent-glow);
+  color: #1a0700;
+}
+
+.taburi__link[aria-current="page"] .iconita {
+  color: #1a0700;
+}
+
+.cautare {
+  flex: 0 1 210px;
+  width: auto;
+  height: 40px;
+}
+
+.cautare input {
+  font-family: var(--font-titlu);
+}
+
+/* Laptop mic: taburile rămân doar cu iconițe, ca să încapă secțiunile */
+@media (max-width: 1199px) {
+  .taburi__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cautare__tasta {
+    display: none;
+  }
+
+  .antet .sectiune-link {
+    padding: 9px 11px;
+  }
+}
+
+@media (max-width: 999px) {
+  .antet__titlu {
+    display: none;
+  }
+}
+
+/* Conținutul are aceeași lățime ca antetul */
+main,
+.subsol {
+  width: min(var(--latime-pagina) + 2 * var(--margine), 100%);
+  margin-inline: auto;
+}
+
+/* ---------- Text: Space Grotesk peste tot, mono doar la etichete --------- */
+.monitor__rol,
+.material__meta,
+.card__detaliu,
+.subsol__link,
+.filtru,
+.bin__numar,
+.rezultate,
+.progres__stare,
+.coperta__ext,
+.buton-accent,
+.buton-contur,
+.taguri li,
+.taburi__link,
+.timeline__perioada,
+.clip__date dd {
+  font-family: var(--font-titlu);
+}
+
+.taguri li,
+.filtru {
+  border-radius: 999px;
+}
+
+.monitor__rol {
+  color: rgba(244, 245, 248, 0.78);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  letter-spacing: 0;
+}
+
+/* ---------- Monitorul: lumină caldă în loc de albastru ------------------ */
+.monitor__ecran {
+  background: #0b0705;
+}
+
+.monitor__ecran::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 5, 7, 0) 35%, rgba(5, 5, 7, 0.75));
+}
+
+.monitor__nume {
+  background: linear-gradient(180deg, #ffffff 40%, #c9cdd6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.monitor__ghid {
+  border-color: rgba(255, 210, 184, 0.16);
+}
+
+/* ---------- Footerul: cardul de contact cu eclipsa, ca pe index --------- */
+.subsol {
+  background: none;
+}
+
+.subsol::before {
+  display: none;
+}
+
+.subsol__grila--simplu {
+  grid-template-columns: 1fr;
+}
+
+.subsol__grila--simplu .subsol__mesaj {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(60px, 9vw, 120px) clamp(22px, 5vw, 60px) clamp(240px, 26vw, 330px);
+  border: 0;
+  border-radius: 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  box-shadow: inset 0 0 0 1px var(--linie), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  text-align: center;
+}
+
+.subsol__grila--simplu .subsol__mesaj::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% - clamp(170px, 19vw, 240px));
+  width: max(900px, 120%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(60% 60% at 50% 40%, #0b0b0f, #050507 70%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 236, 220, 0.85),
+    inset 0 60px 110px -50px rgba(255, 107, 44, 0.6),
+    0 -6px 36px -4px rgba(255, 120, 60, 0.7),
+    0 -40px 140px -20px rgba(255, 107, 44, 0.5);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.subsol__grila--simplu .subsol__titlu {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.subsol__grila--simplu .subsol__text {
+  max-width: 560px;
+  margin: 18px auto 0;
+  color: var(--text-gri);
+  font-size: 1.1rem;
+}
+
+.subsol__grila--simplu #contact-email:not(:empty) {
+  margin-top: 34px;
+}
+
+/* ---------- Telefon: antetul rămâne o pastilă, mai mică ------------------ */
+@media (max-width: 767px) {
+  :root {
+    --antet: 72px;
+  }
+
+  .antet {
+    top: 10px;
+    margin-top: 10px;
+  }
+
+  .antet__rand {
+    height: 52px;
+    padding: 0 6px 0 8px;
+  }
+
+  .antet .pagina {
+    display: none;
+  }
+
+  .cautare {
+    flex: 1 1 auto;
+  }
+}

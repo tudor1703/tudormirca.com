@@ -56,9 +56,7 @@
 
   // Un link. Dacă adresa nu e completată, afișează doar un mesaj la click.
   function legatura(url, continut, clasa, atribute = "") {
-    if (deCompletat(url)) {
-      return `<a class="${clasa}" href="#" data-de-completat ${atribute}>${continut}</a>`;
-    }
+    if (deCompletat(url)) return "";
     const extern = /^https?:/.test(url) ? 'target="_blank" rel="noopener"' : "";
     return `<a class="${clasa}" href="${escapa(url)}" ${extern} ${atribute}>${continut}</a>`;
   }
@@ -99,7 +97,9 @@
   const azi = new Date();
   const pozitie = (data) => (data - INCEPUT) / (SFARSIT - INCEPUT);
   const limiteaza = (valoare) => Math.min(1, Math.max(0, valoare));
-  const culoareAn = (an) => culoriCategorii[(an - 1) % culoriCategorii.length];
+  // Anii de studiu: nuanțe calde, ca pe pagina principală
+  const CULORI_ANI = ["#ff6b2c", "#ffa46b", "#ffd2b8"];
+  const culoareAn = (an) => CULORI_ANI[(an - 1) % CULORI_ANI.length];
   const anulSemestrului = (numar) => Math.ceil(numar / 2);
 
   function stareSemestru(semestru) {
@@ -219,7 +219,9 @@
      ------------------------------------------------------------------------ */
   function afiseazaAntetSiFooter() {
     document.title = `${profil.nume} — Universitate`;
-    $("#marca").textContent = profil.initiale;
+    // Același semn ca pe pagina principală
+    $("#marca").innerHTML =
+      '<span class="marca__semn" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="10" stroke-dasharray="190 62" stroke-linecap="round" transform="rotate(-50 50 50)"/><path d="M41 32 69 50 41 68Z" fill="currentColor"/></svg></span>';
     $("#marca").setAttribute("aria-label", `${profil.initiale}, înapoi la portofoliu`);
     $("#antet-nume").textContent = profil.nume;
     $("#tc-pagina").textContent = stareScurta();
@@ -235,7 +237,8 @@
     $("#titlu-contact").innerHTML = text(contact.titlu);
     $("#contact-text").innerHTML = text(contact.text);
     $("#contact-email").innerHTML = legatura(email, "Scrie-mi un email", "buton-accent");
-    $("#contact-linkuri").innerHTML = [...retele, cv]
+    const linkuriContact = [...retele, cv].filter((element) => !deCompletat(element.url));
+    $("#contact-linkuri").innerHTML = linkuriContact
       .map(
         (element) =>
           `<li>${legatura(element.url, `${iconita(element.iconita)}<span>${element.eticheta}</span>`, "subsol__link", element.atribute || "")}</li>`
@@ -243,6 +246,11 @@
       .join("");
     $("#avatar-subsol").src = profil.avatar;
     $("#acum-lucrez").innerHTML = text(profil.acumLucrezLa);
+    // Coloanele fără conținut nu apar; contactul rămâne singur, ca pe pagina principală
+    $("#contact-linkuri").closest(".subsol__coloana").hidden = !linkuriContact.length;
+    $("#acum-lucrez").closest(".subsol__coloana").hidden = deCompletat(profil.acumLucrezLa);
+    $("#contact-text").hidden = deCompletat(contact.text);
+    $(".subsol__grila").classList.toggle("subsol__grila--simplu", !linkuriContact.length && deCompletat(profil.acumLucrezLa));
     $("#an-curent").textContent = new Date().getFullYear();
     $("#subsol-nume").textContent = profil.nume;
     $("#final-bin").textContent = `· ${numara(materiale.length, "material", "materiale")}`;
