@@ -377,20 +377,6 @@ const DATE = {
         forme: ["Laborator"],
         descriere: "Experiența clientului (CX), identitatea unui start-up și studiul de piață.",
       },
-      {
-        nume: "Limba străină pentru comunicare",
-        profesor: "Anastasia Ivanov",
-        semestru: 1,
-        forme: ["Seminar"],
-        descriere: "Engleză pentru media: presă, televiziune, publicitate și scriere profesională.",
-      },
-      {
-        nume: "Educație fizică",
-        profesor: "Tudor Goncear",
-        semestru: 1,
-        forme: ["Seminar"],
-        descriere: "Antrenamente de cardio și dezvoltare fizică generală.",
-      },
     ],
     materiale: [
       {
@@ -405,6 +391,19 @@ const DATE = {
         alt: "Silueta unui om care aleargă, desenată cu roșu pe străzile Chișinăului",
         taguri: ["GPS art", "Strava", "Proces creativ"],
         linkuri: [{ text: "Deschide prezentarea", url: "universitate/omul-care-alearga/" }],
+      },
+      {
+        titlu: "16 Zile. 16 Voci. · expoziție de fotografie",
+        materie: "Gândire și scriere creativă în multimedia",
+        tip: "Proiect",
+        semestru: 1,
+        data: "Nov 2026",
+        descriere:
+          "Expoziție de fotografie a grupei PM266 în campania națională „16 zile de activism împotriva violenței în bază de gen”. Fobiile și maniile devin limbajul vizual pentru urmele invizibile ale violenței: 17 postere, fiecare cu vocea lui, ascultată prin cod QR. Lansare: 30 noiembrie 2026, Mediacor.",
+        imagine: "16voci16zile/img/og.jpg",
+        alt: "Bannerul expoziției 16 Zile. 16 Voci.: titlul mare și trei portrete alb-negru",
+        taguri: ["Fotografie", "Campanie socială", "Expoziție"],
+        linkuri: [{ text: "Deschide expoziția", url: "16voci16zile/" }],
       },
       {
         titlu: "Camera de producție și accesorii adiționale",
