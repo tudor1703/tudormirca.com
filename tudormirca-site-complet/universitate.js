@@ -373,6 +373,7 @@
       stare.bin = clip.dataset.bin;
       stare.tip = "toate";
       stare.cautare = "";
+      stare.materie = "";
       $("#camp-cautare").value = "";
       aplicaFiltrele();
       mergiLaMateriale();
@@ -382,7 +383,8 @@
   /* ------------------------------------------------------------------------
      6. BIN-URI, FILTRE ȘI GRILA DE MATERIALE
      ------------------------------------------------------------------------ */
-  const stare = { bin: "toate", tip: "toate", cautare: "" };
+  const stare = { bin: "toate", tip: "toate", cautare: "", materie: "", numeMaterie: "" };
+  const cheieMaterie = (nume) => normalizeaza(faraMarcaj(nume));
 
   function butonBin(bin, nume, culoare, extra = "") {
     const numar = bin === "toate" ? materiale.length : numarInBin(bin);
@@ -421,6 +423,7 @@
       const bin = eveniment.target.closest(".bin");
       if (!bin) return;
       stare.bin = bin.dataset.bin;
+      stare.materie = ""; // alegerea unui semestru renunță la filtrul de materie
       aplicaFiltrele();
     });
   }
@@ -440,6 +443,7 @@
       const filtru = eveniment.target.closest(".filtru");
       if (!filtru) return;
       stare.tip = filtru.dataset.tip;
+      stare.materie = "";
       aplicaFiltrele();
     });
   }
@@ -497,7 +501,8 @@
       const potrivire =
         (stare.bin === "toate" || String(material.bin) === String(stare.bin)) &&
         (stare.tip === "toate" || material.tip.cheie === stare.tip) &&
-        (!cautat || material.cautare.includes(cautat));
+        (!cautat || material.cautare.includes(cautat)) &&
+        (!stare.materie || cheieMaterie(material.materie) === stare.materie);
       $(`#grila-materiale li[data-index="${material.index}"]`).hidden = !potrivire;
       if (potrivire) gasite += 1;
     });
@@ -506,12 +511,13 @@
     document.querySelectorAll(".filtru").forEach((filtru) => filtru.setAttribute("aria-pressed", String(filtru.dataset.tip === stare.tip)));
     document.querySelectorAll(".parcurs__clip").forEach((clip) => clip.classList.toggle("parcurs__clip--ales", clip.dataset.bin === String(stare.bin)));
 
-    const filtrat = stare.bin !== "toate" || stare.tip !== "toate" || cautat !== "";
+    const filtrat = stare.bin !== "toate" || stare.tip !== "toate" || cautat !== "" || stare.materie !== "";
     const areRezultate = gasite > 0;
     $("#sterge-cautare").hidden = stare.cautare === "";
     $("#grila-materiale").hidden = !areRezultate;
     $("#fara-rezultate").hidden = areRezultate;
-    $("#rezultate-cautare").textContent = filtrat ? (areRezultate ? numara(gasite, "rezultat", "rezultate") : "Niciun rezultat") : "";
+    const textRezultate = areRezultate ? numara(gasite, "rezultat", "rezultate") : "Niciun rezultat";
+    $("#rezultate-cautare").textContent = filtrat ? (stare.materie ? `${textRezultate} · ${stare.numeMaterie}` : textRezultate) : "";
 
     if (!areRezultate) {
       let titlu = "Niciun material aici încă";
@@ -521,6 +527,8 @@
         sfat = "Le adaugi în data.js, la universitate › materiale.";
       } else if (cautat) {
         titlu = `Niciun material pentru „${stare.cautare.trim()}”`;
+      } else if (stare.materie) {
+        titlu = `Niciun material la „${stare.numeMaterie}” încă`;
       } else if (stare.bin !== "toate" && stare.bin !== "fara") {
         titlu = `Niciun material în semestrul ${stare.bin} încă`;
       }
@@ -534,6 +542,7 @@
     stare.bin = "toate";
     stare.tip = "toate";
     stare.cautare = "";
+    stare.materie = "";
     $("#camp-cautare").value = "";
     aplicaFiltrele();
   }
@@ -644,10 +653,14 @@
     $("#grila-materii").addEventListener("click", (eveniment) => {
       const card = eveniment.target.closest(".card");
       if (!card) return;
+      // Materia devine un filtru separat (nu text în căutare), ca semestrele
+      // și tipurile să rămână apăsabile după aceea
       stare.bin = "toate";
       stare.tip = "toate";
-      stare.cautare = card.dataset.filtru;
-      $("#camp-cautare").value = card.dataset.filtru;
+      stare.cautare = "";
+      stare.materie = cheieMaterie(card.dataset.filtru);
+      stare.numeMaterie = card.dataset.filtru;
+      $("#camp-cautare").value = "";
       aplicaFiltrele();
       mergiLaMateriale();
     });
