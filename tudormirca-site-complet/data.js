@@ -380,6 +380,19 @@ const DATE = {
     ],
     materiale: [
       {
+        titlu: "Zmeu Studios · Rockstar-ul Moldovei",
+        materie: "Managementul experienței",
+        tip: "Prezentare",
+        semestru: 1,
+        data: "Dec 2026",
+        descriere:
+          "Prezentare web pentru un studio de jocuri video din Moldova: dogma pe care o distruge, identitatea, menirea, misiunea, viziunea și impactul, segmentarea pieței, concurența (cu formula Paparuda Studio) și Customer Journey Map al jucătorului.",
+        imagine: "universitate/zmeu-studios/img/coperta.jpg",
+        alt: "Coperta prezentării: titlul Zmeu Studios lângă un ochi de zmeu portocaliu, aprins",
+        taguri: ["Customer experience", "Customer Journey Map", "Game dev"],
+        linkuri: [{ text: "Deschide prezentarea", url: "universitate/zmeu-studios/" }],
+      },
+      {
         titlu: "Omul care aleargă · Ruta Nr. 20",
         materie: "Gândire și scriere creativă în multimedia",
         tip: "Prezentare",

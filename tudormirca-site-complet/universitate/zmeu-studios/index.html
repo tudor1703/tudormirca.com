@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08070a">
+<title>Zmeu Studios · Rockstar-ul Moldovei — Tudor Mirca</title>
+<meta name="description" content="Zmeu Studios, un studio de jocuri video din Moldova: dogma pe care o distruge, identitatea, menirea, misiunea, viziunea și impactul, segmentarea pieței, concurența și Customer Journey Map. Proiect la Managementul experienței.">
+<meta property="og:title" content="Zmeu Studios · Rockstar-ul Moldovei">
+<meta property="og:description" content="Lumi mari, făcute de acasă. Proiect la Managementul experienței, USM.">
+<meta property="og:image" content="img/coperta.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ZMEU STUDIOS — prezentare web pentru Managementul experienței
+   Aceeași familie vizuală ca tudormirca.com: negru cald, lumină portocalie,
+   Space Grotesk pentru text, JetBrains Mono pentru etichete.
+   Motivul grafic: ochiul zmeului, un glob de jar cu pupila îngustă. */
+:root{
+  --fundal:#08070a; --text:#f4f2f0; --gri:#a7a2a0; --gri-2:#6f6a69;
+  --accent:#ff6b2c; --accent-2:#ffa46b; --jar:#ffd2b8; --rau:#ff4d5e; --bun:#5ee0a0; --neutru:#f4c95d;
+  --linie:rgba(255,255,255,.09); --linie-tare:rgba(255,255,255,.16);
+  --card:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  --titlu:"Space Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --m:clamp(18px,4vw,64px); --antet:84px; --latime:1240px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;background:var(--fundal)}
+body{margin:0;color:var(--text);font-family:var(--titlu);font-size:clamp(16px,1.15vw,18px);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+::selection{background:var(--accent);color:#1a0700}
+.mono{font-family:var(--mono)}
+
+/* Fundalul: grilă fină, lumină caldă și granulație */
+.fundal{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fundal::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--linie) 1px,transparent 1px),linear-gradient(90deg,var(--linie) 1px,transparent 1px);background-size:72px 72px;opacity:.35;mask-image:radial-gradient(120% 80% at 50% 0%,#000 30%,transparent 75%)}
+.fundal::after{content:"";position:absolute;left:50%;top:-30vh;width:120vw;height:90vh;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,107,44,.22),rgba(255,107,44,.06) 45%,transparent 70%);filter:blur(10px)}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* Antetul: pastila plutitoare, ca pe tudormirca.com */
+.antet{position:fixed;top:14px;left:50%;z-index:50;width:min(var(--latime),calc(100% - 2*var(--m)));transform:translateX(-50%)}
+.antet__rand{position:relative;display:flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 8px;border:1px solid var(--linie);border-radius:999px;background:rgba(10,9,12,.62);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 50px -30px #000;overflow:hidden}
+.marca{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--linie-tare)}
+.marca img{display:block;width:100%;height:100%;object-fit:cover}
+.antet__titlu{display:flex;flex-direction:column;line-height:1.15;margin:0;margin-right:auto}
+.antet__titlu b{font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.antet__titlu span{color:var(--gri);font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase}
+.antet__parte{display:none;color:var(--gri);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.antet__numar{font-family:var(--mono);font-size:.8rem;color:var(--text);padding:0 4px}
+.antet__numar i{font-style:normal;color:var(--gri-2)}
+.buton{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--linie-tare);border-radius:999px;background:rgba(255,255,255,.04);color:var(--text);font:500 .9rem var(--titlu);text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s}
+.buton:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28)}
+.buton svg{width:16px;height:16px;flex:none}
+.buton--icon{width:40px;padding:0;justify-content:center}
+.progres{position:absolute;left:0;bottom:0;height:2px;width:100%;background:transparent}
+.progres span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 12px var(--accent);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+@media(min-width:900px){.antet__parte{display:block}}
+@media(max-width:620px){.antet__titlu span,.buton .text{display:none}.buton:not(.buton--icon){width:40px;padding:0;justify-content:center}}
+
+/* Slide-urile */
+.slide{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;padding:calc(var(--antet) + 28px) var(--m) 56px}
+.slide__in{width:100%;max-width:var(--latime);margin:0 auto}
+.eticheta{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;color:var(--accent);font:500 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.eticheta::before{content:"";width:22px;height:1px;background:currentColor}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.045em;line-height:.98}
+h2{font-size:clamp(2.2rem,5.4vw,4.6rem);max-width:18ch;background:linear-gradient(180deg,#fff 30%,#c9c3c0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+h3{font-size:clamp(1.15rem,1.6vw,1.4rem);letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+.lead{margin-top:22px;max-width:62ch;color:var(--gri);font-size:clamp(1.02rem,1.35vw,1.2rem)}
+.lead strong{color:var(--text);font-weight:600}
+.notita{display:flex;gap:12px;align-items:flex-start;margin-top:28px;padding:14px 18px;max-width:760px;border:1px dashed var(--linie-tare);border-radius:16px;color:var(--gri);font-size:.92rem}
+.notita b{flex:none;color:var(--accent-2);font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding-top:3px}
+.card{position:relative;padding:22px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--linie),inset 0 1px 0 rgba(255,255,255,.06)}
+.card p{color:var(--gri);font-size:.95rem;margin-top:8px}
+.card .mic{display:block;margin-bottom:12px;color:var(--gri-2);font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.grila{display:grid;gap:14px;margin-top:36px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1000px){.g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
+
+/* Apariția la intrarea în slide */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .activ .rv{opacity:1;transform:none}
+
+/* Ochiul zmeului */
+.ochi{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff1e6 0,#ffd2b8 9%,#ffa46b 20%,#ff6b2c 36%,#b8380f 58%,#3a1206 78%,#120705 100%);box-shadow:inset 0 0 60px rgba(0,0,0,.5);filter:drop-shadow(0 0 36px rgba(255,107,44,.65)) drop-shadow(0 0 90px rgba(255,107,44,.35))}
+.ochi::before{content:"";position:absolute;left:50%;top:50%;width:14%;height:78%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(60% 50% at 50% 50%,#000 60%,#1a0703);box-shadow:0 0 30px 6px rgba(0,0,0,.55)}
+.ochi::after{content:"";position:absolute;left:31%;top:24%;width:12%;height:8%;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(2px);transform:rotate(-30deg)}
+.js .ochi::before{animation:clipeste 7s infinite}
+@keyframes clipeste{0%,92%,100%{height:78%}95%{height:4%}}
+
+/* 1. Coperta */
+.coperta{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:clamp(24px,5vw,80px)}
+.coperta h1{font-size:clamp(3.6rem,11vw,10rem);letter-spacing:-.065em;line-height:.86;background:linear-gradient(180deg,#fff 35%,#d9cfc9);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.05em}
+.coperta .sub{margin-top:18px;font-size:clamp(1.3rem,2.6vw,2.2rem);font-weight:600;letter-spacing:-.03em;color:var(--accent-2)}
+.coperta .motto{margin-top:10px;color:var(--gri);font-size:clamp(1rem,1.4vw,1.2rem)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.meta span{padding:7px 12px;border:1px solid var(--linie);border-radius:999px;color:var(--gri);font:500 .74rem var(--mono);letter-spacing:.03em}
+.indiciu{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:var(--gri-2);font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.indiciu kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:1px solid var(--linie-tare);border-radius:6px;color:var(--text);font:inherit}
+.coperta .ochi{width:min(100%,420px);justify-self:center}
+@media(max-width:800px){.coperta{grid-template-columns:1fr}.coperta .ochi{width:46vw;max-width:220px;justify-self:start;order:-1}}
+
+/* 2. Dogma */
+.definitie{color:var(--gri);font-size:.95rem;max-width:60ch}
+.definitie b{color:var(--text)}
+.dogma{position:relative;display:inline}
+.citat{margin-top:26px;max-width:21ch;font-size:clamp(2rem,5.2vw,4.4rem);font-weight:700;letter-spacing:-.045em;line-height:1.05}
+.taiat{position:relative;display:inline;background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-position:0 58%;background-size:0 .09em;transition:background-size 1.1s cubic-bezier(.7,0,.2,1) .5s}
+.activ .taiat,.no-js .taiat{background-size:100% .09em}
+.credinta{display:flex;gap:14px;align-items:flex-start}
+.credinta svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--rau)}
+.credinta p{margin:0;color:var(--text);font-size:1rem}
+
+/* 3. Ce demonstrăm */
+.taguri{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.taguri span{padding:12px 18px;border-radius:999px;background:rgba(255,107,44,.08);box-shadow:inset 0 0 0 1px rgba(255,107,44,.3);color:var(--jar);font-weight:500}
+
+/* 4–8. Fundația */
+.fundatie{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.pasi{display:flex;gap:6px;margin-bottom:34px}
+.pasi span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1)}
+.pasi span.e{background:var(--accent);box-shadow:0 0 10px rgba(255,107,44,.6)}
+.pasi span.f{background:rgba(255,107,44,.35)}
+.intrebare{display:block;font:700 clamp(4rem,12vw,9.5rem)/0.85 var(--titlu);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.5px rgba(255,164,107,.55)}
+.fundatie h2{margin-top:18px}
+.declaratie{font-size:clamp(1.35rem,2.4vw,2.05rem);font-weight:500;letter-spacing:-.025em;line-height:1.28}
+.declaratie em{font-style:normal;color:var(--accent-2)}
+.formula{display:inline-block;margin-bottom:18px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.05);color:var(--gri);font:500 .8rem var(--mono)}
+.roluri{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.roluri span{padding:8px 13px;border:1px solid var(--linie-tare);border-radius:999px;color:var(--gri);font-size:.88rem}
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.impact .card h3{font-size:1.1rem}
+.impact .nr{display:block;margin-bottom:14px;color:var(--accent);font:600 .8rem var(--mono)}
+@media(max-width:860px){.fundatie{grid-template-columns:1fr}.impact{grid-template-columns:1fr}}
+
+/* 9. JTBD */
+.jtbd{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.jtbd .card{padding:28px}
+.jtbd h3{font-size:clamp(1.4rem,2.2vw,1.9rem);letter-spacing:-.035em}
+.jtbd .card::before{content:"";display:block;width:36px;height:36px;margin-bottom:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--jar),var(--accent) 45%,#6a1f08);box-shadow:0 0 24px rgba(255,107,44,.55)}
+.bonus{margin-top:18px;padding:20px 24px;border-radius:22px;background:linear-gradient(90deg,rgba(255,107,44,.16),rgba(255,107,44,.03));box-shadow:inset 0 0 0 1px rgba(255,107,44,.28);font-size:clamp(1.05rem,1.5vw,1.25rem)}
+.bonus b{color:var(--accent-2)}
+@media(max-width:860px){.jtbd{grid-template-columns:1fr}}
+
+/* 10. Segmente */
+.segment h3{font-size:1.12rem}
+.segment .cine{margin-top:8px;color:var(--gri);font-size:.9rem}
+.segment .job{margin-top:18px;padding-top:14px;border-top:1px solid var(--linie);font-size:.95rem}
+.segment .job b{display:block;margin-bottom:4px;color:var(--accent);font:600 .66rem var(--mono);letter-spacing:.12em}
+.segment--b2b{background:linear-gradient(180deg,rgba(255,107,44,.1),rgba(255,107,44,.02))}
+
+/* 11. Cine nu e clientul */
+.nu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.nu .card{opacity:.92}
+.nu .card h3{color:var(--gri);text-decoration:line-through;text-decoration-color:var(--rau);text-decoration-thickness:2px}
+
+/* 12. Metrici */
+.nps{margin-top:36px;padding:26px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--linie)}
+.scala{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.scala span{display:grid;place-items:center;height:48px;border-radius:10px;font:600 .95rem var(--mono)}
+.scala .d{background:rgba(255,77,94,.14);color:#ff9aa4}.scala .n{background:rgba(244,201,93,.14);color:var(--neutru)}.scala .p{background:rgba(94,224,160,.14);color:var(--bun)}
+.legenda{display:grid;grid-template-columns:7fr 2fr 2fr;gap:6px;margin-top:10px;font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.legenda span:nth-child(1){color:#ff9aa4}.legenda span:nth-child(2){color:var(--neutru)}.legenda span:nth-child(3){color:var(--bun)}
+.formula-nps{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 26px;margin-top:22px}
+.formula-nps big{font:700 clamp(1.6rem,3vw,2.4rem) var(--titlu);letter-spacing:-.04em}
+.formula-nps big i{font-style:normal;color:var(--bun)}.formula-nps big u{text-decoration:none;color:#ff9aa4}
+.formula-nps p{color:var(--gri)}
+.formula-nps p b{color:var(--accent-2)}
+.metrici{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.metrici{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.scala span{height:38px;font-size:.8rem}.metrici{grid-template-columns:1fr}}
+
+/* 13. Concurența */
+.niveluri{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin-top:36px}
+.nivel .mic{color:var(--accent)}
+.firme{display:grid;gap:10px;margin-top:14px}
+.firma{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--linie)}
+.firma b{display:block;font-size:1rem}
+.firma span{display:block;margin-top:3px;color:var(--gri);font-size:.88rem;line-height:1.45}
+.firma--cheie{background:rgba(255,107,44,.08);box-shadow:inset 0 0 0 1px rgba(255,107,44,.35)}
+.firma--cheie b::after{content:"concurentul principal";margin-left:10px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#1a0700;font:600 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+@media(max-width:1000px){.niveluri{grid-template-columns:1fr}}
+
+/* 14. Formula Paparuda */
+.compara{margin-top:34px;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--linie)}
+.compara__rand{display:grid;grid-template-columns:1fr 1fr}
+.compara__rand > div{padding:16px 22px;border-top:1px solid var(--linie)}
+.compara__rand > div + div{border-left:1px solid var(--linie);background:rgba(255,107,44,.05)}
+.compara__cap > div{border-top:0;font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gri)}
+.compara__cap > div + div{color:var(--accent)}
+.compara b{display:block;font-weight:600}
+.compara span{display:block;margin-top:3px;color:var(--gri);font-size:.9rem}
+.verdict{margin-top:26px;font-size:clamp(1.3rem,2.4vw,2rem);font-weight:600;letter-spacing:-.03em}
+.verdict em{font-style:normal;color:var(--accent-2)}
+@media(max-width:700px){.compara__rand{grid-template-columns:1fr}.compara__rand > div + div{border-left:0;border-top:1px dashed var(--linie)}.compara__cap{display:none}.compara__rand > div::before{content:attr(data-col);display:block;margin-bottom:6px;color:var(--gri-2);font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase}}
+
+/* 15. Contextul CJM */
+.context{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.context .card big{display:block;margin-top:6px;font:700 clamp(1.5rem,2.6vw,2.2rem) var(--titlu);letter-spacing:-.04em}
+.context .card p{margin-top:10px}
+.regula{margin-top:18px;padding:22px 26px;border-radius:22px;background:linear-gradient(90deg,rgba(255,107,44,.16),rgba(255,107,44,.03));box-shadow:inset 0 0 0 1px rgba(255,107,44,.28)}
+.regula q{display:block;font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:600;letter-spacing:-.02em;quotes:"„" "”"}
+.regula p{margin-top:8px;color:var(--gri)}
+@media(max-width:860px){.context{grid-template-columns:1fr}}
+
+/* 16. Harta călătoriei */
+.slide--harta .slide__in{max-width:1400px}
+.harta{position:relative;margin-top:28px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:rgba(255,107,44,.5) transparent}
+.harta__grila{display:grid;grid-template-columns:112px repeat(8,minmax(146px,1fr));min-width:1290px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--linie);background:rgba(255,255,255,.015)}
+.harta__grila > div{padding:11px 13px;border-top:1px solid var(--linie);border-left:1px solid var(--linie);font-size:.82rem;line-height:1.42;color:var(--gri)}
+.harta__grila > .cap{color:var(--gri-2);font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;border-left:0;position:sticky;left:0;z-index:2;background:#0d0b0e}
+.harta__grila > .etapa{border-top:0;color:var(--text);font-weight:600;font-size:.95rem}
+.harta__grila > .etapa i{display:block;margin-bottom:4px;color:var(--accent);font:600 .66rem var(--mono);font-style:normal;letter-spacing:.08em}
+.harta__grila > .cap.sus{border-top:0}
+.harta__grila > .emotie{padding:0;border-left:0;grid-column:2 / -1}
+.harta__grila > .simte{color:var(--text)}
+.harta__grila > .risc{color:#ffb3ba}
+.harta__grila > .sol{color:var(--jar)}
+.curba{display:block;width:100%;height:130px}
+.curba .axa{stroke:rgba(255,255,255,.12);stroke-dasharray:3 5}
+.curba .linie{fill:none;stroke:url(#gradCurba);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.js .curba .linie{stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2.2s cubic-bezier(.6,0,.2,1) .3s}
+.js .activ .curba .linie{stroke-dashoffset:0}
+.curba .zona{fill:url(#gradZona);opacity:.5}
+.curba circle{fill:#08070a;stroke:var(--accent-2);stroke-width:2.5}
+.curba .magic{fill:var(--bun);stroke:none}
+.curba .misery{fill:var(--rau);stroke:none}
+.curba text{fill:var(--gri);font:600 10px var(--mono);letter-spacing:.06em}
+.derula{display:none;margin-top:10px;color:var(--gri-2);font:500 .72rem var(--mono);letter-spacing:.06em}
+@media(max-width:1380px){.derula{display:block}}
+
+/* 17. Magic & Misery */
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.mm .card{padding:30px;min-height:260px;display:flex;flex-direction:column}
+.mm .card h3{margin-top:auto;font-size:clamp(1.3rem,2.1vw,1.75rem);letter-spacing:-.03em;line-height:1.2}
+.mm .card p{font-size:1rem}
+.mm .tip{display:inline-flex;align-items:center;gap:8px;font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.mm .tip::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.mm .magic{background:linear-gradient(180deg,rgba(94,224,160,.1),rgba(94,224,160,.02))}.mm .magic .tip{color:var(--bun)}
+.mm .misery{background:linear-gradient(180deg,rgba(255,77,94,.1),rgba(255,77,94,.02))}.mm .misery .tip{color:var(--rau)}
+@media(max-width:760px){.mm{grid-template-columns:1fr}}
+@media(max-width:760px){.nu{grid-template-columns:1fr}}
+
+/* 18. Final */
+.final{text-align:center}
+.final .slide__in{display:flex;flex-direction:column;align-items:center}
+.final .vechi{color:var(--gri);font-size:clamp(1.1rem,2vw,1.6rem);font-weight:500}
+.final .nou{margin-top:18px;font-size:clamp(3rem,9vw,8rem);font-weight:700;letter-spacing:-.065em;line-height:.9;background:linear-gradient(180deg,#fff 35%,#ffb98f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.final .ochi{width:min(30vw,170px);margin-bottom:40px}
+.final .multumesc{margin-top:34px;color:var(--gri);font:500 .82rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+
+/* 19. Surse */
+.surse{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.surse a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--linie);text-decoration:none;transition:box-shadow .25s}
+.surse a:hover{box-shadow:inset 0 0 0 1px rgba(255,107,44,.5)}
+.surse b{font-weight:600}
+.surse span{color:var(--gri);font:500 .74rem var(--mono)}
+.surse .conspect{background:rgba(255,107,44,.06)}
+.autor{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:34px;padding-top:22px;border-top:1px solid var(--linie);color:var(--gri);font-size:.92rem}
+.autor img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.autor b{color:var(--text)}
+@media(max-width:700px){.surse{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.js .ochi::before{animation:none}.taiat{transition:none}.js .curba .linie{stroke-dasharray:none;transition:none}}
+@media print{.antet,.indiciu,.grain{display:none}.slide{min-height:auto;page-break-after:always}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+<div class="fundal" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="antet">
+  <div class="antet__rand">
+    <a class="marca" href="/universitate.html" aria-label="Tudor Mirca, mergi la pagina Universitate"><img src="/assets/tudor.jpg" alt=""></a>
+    <p class="antet__titlu"><b>Zmeu Studios</b><span>Managementul experienței</span></p>
+    <p class="antet__parte" id="parte">Start</p>
+    <p class="antet__numar" aria-live="polite"><span id="curent">01</span> <i>/ <span id="total">19</span></i></p>
+    <button class="buton buton--icon" type="button" id="ecran-complet" aria-label="Ecran complet (F)" title="Ecran complet (F)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+    <a class="buton" href="/universitate.html#materiale">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span class="text">Înapoi la materiale</span>
+    </a>
+    <div class="progres" aria-hidden="true"><span id="progres"></span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. COPERTA -->
+<section class="slide" data-parte="Start" aria-label="Coperta">
+  <div class="slide__in coperta">
+    <div>
+      <p class="eticheta rv">Managementul experienței · Proiect de seminar</p>
+      <h1 class="rv" style="--i:1">Zmeu<br>Studios</h1>
+      <p class="sub rv" style="--i:2">Rockstar-ul Moldovei</p>
+      <p class="motto rv" style="--i:3">Lumi mari, făcute de acasă.</p>
+      <div class="meta rv" style="--i:4">
+        <span>Tudor Mirca</span><span>Producție multimedia · PM266</span><span>USM · FJȘC</span><span>Asist. univ. Eugen Boico</span><span>Decembrie 2026</span>
+      </div>
+    </div>
+    <div class="ochi rv" style="--i:2" role="img" aria-label="Ochiul zmeului: un glob de jar cu pupila îngustă"></div>
+  </div>
+  <p class="indiciu" aria-hidden="true"><kbd>→</kbd> sau derulează</p>
+</section>
+
+<!-- 2. DOGMA -->
+<section class="slide" data-parte="I · Dogma" aria-label="Dogma pe care o distrugem">
+  <div class="slide__in">
+    <p class="eticheta rv">01 · Dogma pe care o distrugem</p>
+    <p class="definitie rv" style="--i:1"><b>Dogmă</b> — adevăr impus, neîntrebat, acceptat ca atare de un grup sau de o societate.</p>
+    <p class="citat rv" style="--i:2"><span class="dogma"><span class="taiat">„Din Moldova nu poți face lucruri mari pentru lume.”</span></span></p>
+    <div class="grila g4">
+      <div class="card credinta rv" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><p>IT-ul de la noi înseamnă outsourcing: lucrezi pentru produsele altora.</p></div>
+      <div class="card credinta rv" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><p>Ca să faci ceva mare, trebuie să pleci peste hotare.</p></div>
+      <div class="card credinta rv" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><p>Jocurile video sunt pierdere de timp, nu artă și nici meserie.</p></div>
+      <div class="card credinta rv" style="--i:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><p>Poveștile noastre sunt prea mici ca să intereseze pe cineva.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CE DEMONSTRĂM -->
+<section class="slide" data-parte="I · Dogma" aria-label="Ce demonstrăm">
+  <div class="slide__in">
+    <p class="eticheta rv">01 · Ce demonstrăm</p>
+    <h2 class="rv" style="--i:1">Specificul local nu e un minus. E ce face un joc memorabil.</h2>
+    <p class="lead rv" style="--i:2">Marile lumi deschise pornesc de la un loc real, cu oamenii, umorul și străzile lui. Moldova are tot ce trebuie pentru o lume <strong>pe care n-a jucat-o încă nimeni</strong>:</p>
+    <div class="taguri rv" style="--i:3"><span>Basme și zmei</span><span>Codrii</span><span>Satele</span><span>Chișinăul anilor ’90</span><span>Limba și umorul nostru</span><span>Diaspora</span></div>
+    <p class="notita rv" style="--i:4"><b>Din curs</b><span>Originalitate vs. creativitate: nu vrem să fim diferiți de dragul diferenței. Spunem povești pe care doar noi le putem spune.</span></p>
+  </div>
+</section>
+
+<!-- 4. IDENTITATE -->
+<section class="slide" data-parte="II · Fundația" aria-label="Identitate">
+  <div class="slide__in fundatie">
+    <div>
+      <div class="pasi rv" aria-hidden="true"><span class="e"></span><span></span><span></span><span></span><span></span></div>
+      <span class="intrebare rv" style="--i:1">Who?</span>
+      <h2 class="rv" style="--i:2">Identitate</h2>
+    </div>
+    <div>
+      <p class="declaratie rv" style="--i:2">Suntem o echipă de tineri <em>artiști 3D, programatori, scenariști și designeri de sunet</em> din Moldova. Am crescut cu jocuri mari și știm să le construim, cu talentul și povestea noastră.</p>
+      <div class="roluri rv" style="--i:3"><span>Business și finanțare</span><span>Tehnologie</span><span>Joc, artă și poveste</span><span>Video, sunet și marketing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MENIREA -->
+<section class="slide" data-parte="II · Fundația" aria-label="Menirea">
+  <div class="slide__in fundatie">
+    <div>
+      <div class="pasi rv" aria-hidden="true"><span class="f"></span><span class="e"></span><span></span><span></span><span></span></div>
+      <span class="intrebare rv" style="--i:1">Why?</span>
+      <h2 class="rv" style="--i:2">Menirea</h2>
+    </div>
+    <div>
+      <p class="declaratie rv" style="--i:2">Ca lumea să cunoască Moldova <em>prin povești, nu prin știri</em>. Și ca tinerii talentați de aici să aibă un motiv să rămână: acasă se pot face lucruri de nivel mondial.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MISIUNEA -->
+<section class="slide" data-parte="II · Fundația" aria-label="Misiunea">
+  <div class="slide__in fundatie">
+    <div>
+      <div class="pasi rv" aria-hidden="true"><span class="f"></span><span class="f"></span><span class="e"></span><span></span><span></span></div>
+      <span class="intrebare rv" style="--i:1">How?</span>
+      <h2 class="rv" style="--i:2">Misiunea</h2>
+    </div>
+    <div>
+      <span class="formula rv" style="--i:2">Our mission: every day we…</span>
+      <p class="declaratie rv" style="--i:3"><em>În fiecare zi</em> construim lumi deschise inspirate din Moldova reală și din basmele ei, cu grijă la fiecare detaliu, cu echipe locale și cu jucătorii implicați de la primele versiuni.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. VIZIUNEA -->
+<section class="slide" data-parte="II · Fundația" aria-label="Viziunea">
+  <div class="slide__in fundatie">
+    <div>
+      <div class="pasi rv" aria-hidden="true"><span class="f"></span><span class="f"></span><span class="f"></span><span class="e"></span><span></span></div>
+      <span class="intrebare rv" style="--i:1">What?</span>
+      <h2 class="rv" style="--i:2">Viziunea</h2>
+    </div>
+    <div>
+      <span class="formula rv" style="--i:2">Our vision: we create a world in which…</span>
+      <p class="declaratie rv" style="--i:3"><em>Creăm o lume în care</em> jocurile făcute în Moldova sunt așteptate de milioane de jucători, iar „Made in Moldova” înseamnă calitate în industria jocurilor.</p>
+      <p class="notita rv" style="--i:4"><b>6 pași</b><span>5–10 ani în viitor · gândim mare · la timpul prezent · fără jargon · cu pasiune · cu timp și resurse alocate.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. IMPACTUL -->
+<section class="slide" data-parte="II · Fundația" aria-label="Impactul">
+  <div class="slide__in fundatie">
+    <div>
+      <div class="pasi rv" aria-hidden="true"><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span class="e"></span></div>
+      <span class="intrebare rv" style="--i:1">Impact</span>
+      <h2 class="rv" style="--i:2">Schimbarea pe care o producem</h2>
+    </div>
+    <div class="impact">
+      <div class="card rv" style="--i:2"><span class="nr">01</span><h3>Locuri de muncă creative în țară</h3><p>Nu doar outsourcing, ci produse proprii.</p></div>
+      <div class="card rv" style="--i:3"><span class="nr">02</span><h3>O generație de game developeri formați acasă</h3><p>Studenți, stagii, mentorat.</p></div>
+      <div class="card rv" style="--i:4"><span class="nr">03</span><h3>Cultura noastră la publicul global</h3><p>Basme, locuri și limbă, într-un joc mare.</p></div>
+      <div class="card rv" style="--i:5"><span class="nr">04</span><h3>Diaspora care se regăsește</h3><p>Un joc despre acasă, pentru cei plecați.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. JTBD -->
+<section class="slide" data-parte="II · Fundația" aria-label="Jobs to be done">
+  <div class="slide__in">
+    <p class="eticheta rv">Jobs to be done</p>
+    <h2 class="rv" style="--i:1">Jucătorul nu cumpără un joc.</h2>
+    <p class="lead rv" style="--i:2">JTBD: scopul adevărat pentru care clientul alege produsul. Ce primește, de fapt, când îl consumă.</p>
+    <div class="jtbd">
+      <div class="card rv" style="--i:3"><h3>O lume în care să evadeze</h3><p>Din rutină, din oboseală, din oraș.</p></div>
+      <div class="card rv" style="--i:4"><h3>Libertate</h3><p>Open world: merge unde vrea, face ce vrea.</p></div>
+      <div class="card rv" style="--i:5"><h3>O poveste care îl surprinde</h3><p>Ceva ce n-a mai văzut în alte jocuri.</p></div>
+    </div>
+    <p class="bonus rv" style="--i:6">Diaspora mai cumpără ceva: <b>nostalgie</b>. Un drum înapoi acasă, măcar în joc.</p>
+  </div>
+</section>
+
+<!-- 10. SEGMENTE -->
+<section class="slide" data-parte="III · Piața" aria-label="Segmentarea pieței">
+  <div class="slide__in">
+    <p class="eticheta rv">03 · Segmentarea pieței</p>
+    <h2 class="rv" style="--i:1">Pentru cine construim lumile</h2>
+    <p class="lead rv" style="--i:2">Segmentul: un grup omogen de consumatori, cu trăsături comune.</p>
+    <div class="grila g5">
+      <div class="card segment rv" style="--i:3"><span class="mic">B2C · Global</span><h3>Jucători de open-world</h3><p class="cine">16–35 de ani, PC și console, urmăresc trailere și streameri.</p><p class="job"><b>JTBD</b>O lume nouă, nevăzută, de explorat.</p></div>
+      <div class="card segment rv" style="--i:4"><span class="mic">B2C · RO / MD</span><h3>Jucători din Moldova și România</h3><p class="cine">Vorbitori de română, rar se văd reprezentați în jocuri.</p><p class="job"><b>JTBD</b>Să-și vadă orașul, limba și umorul într-un joc mare.</p></div>
+      <div class="card segment rv" style="--i:5"><span class="mic">B2C · Diaspora</span><h3>Moldovenii de peste hotare</h3><p class="cine">Plecați în UE, Rusia, SUA, cu dor de casă.</p><p class="job"><b>JTBD</b>Să se „întoarcă acasă”, măcar în joc.</p></div>
+      <div class="card segment rv" style="--i:6"><span class="mic">B2C · Creatori</span><h3>Streameri și creatori de conținut</h3><p class="cine">Caută jocuri noi și neobișnuite pentru publicul lor.</p><p class="job"><b>JTBD</b>Conținut proaspăt, momente virale.</p></div>
+      <div class="card segment segment--b2b rv" style="--i:7"><span class="mic">B2B</span><h3>Publisheri și investitori</h3><p class="cine">Finanțează și distribuie jocuri.</p><p class="job"><b>JTBD</b>Un studio cu identitate clară și potențial de creștere.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. CINE NU E CLIENTUL -->
+<section class="slide" data-parte="III · Piața" aria-label="Cine nu e clientul nostru">
+  <div class="slide__in">
+    <p class="eticheta rv">03 · Anti-segment</p>
+    <h2 class="rv" style="--i:1">Nu facem jocuri pentru toți.</h2>
+    <p class="lead rv" style="--i:2">Un brand clar nu există pentru toată lumea. În curs, „ne adresăm tuturor” e trăsătura companiilor prinse în <strong>goana după așteptări</strong>.</p>
+    <div class="nu">
+      <div class="card rv" style="--i:3"><h3>Jocuri mobile casual</h3><p>Cu reclame la fiecare nivel.</p></div>
+      <div class="card rv" style="--i:4"><h3>Jocuri de cinci minute</h3><p>Le termini în pauză și le uiți.</p></div>
+      <div class="card rv" style="--i:5"><h3>Clone după trenduri</h3><p>Ce e la modă luna asta, fără poveste.</p></div>
+    </div>
+    <p class="bonus rv" style="--i:6">Noi facem <b>lumi mari</b>, pentru jucători care vor povești.</p>
+  </div>
+</section>
+
+<!-- 12. METRICI -->
+<section class="slide" data-parte="III · Piața" aria-label="Cum măsurăm relevanța">
+  <div class="slide__in">
+    <p class="eticheta rv">03 · Măsurători</p>
+    <h2 class="rv" style="--i:1">Cum știm că suntem relevanți</h2>
+    <div class="nps rv" style="--i:2">
+      <p class="mono" style="color:var(--gri);font-size:.8rem;margin-bottom:14px">NPS · „Cât de probabil e să recomanzi jocul unui prieten?”</p>
+      <div class="scala" aria-hidden="true">
+        <span class="d">0</span><span class="d">1</span><span class="d">2</span><span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="n">7</span><span class="n">8</span><span class="p">9</span><span class="p">10</span>
+      </div>
+      <div class="legenda"><span>Detractori</span><span>Neutri</span><span>Promoteri</span></div>
+      <div class="formula-nps">
+        <big>NPS = <i>P%</i> − <u>D%</u></big>
+        <p>La final întrebăm mereu <b>„De ce?”</b>. Acolo e insight-ul.</p>
+      </div>
+    </div>
+    <div class="grila metrici">
+      <div class="card rv" style="--i:3"><span class="mic">Cantitativ</span><h3>Wishlist-uri pe Steam</h3><p>Metrica principală înainte de lansare.</p></div>
+      <div class="card rv" style="--i:4"><span class="mic">CSAT public</span><h3>Recenzii Steam</h3><p>Ce spun jucătorii după ce cumpără.</p></div>
+      <div class="card rv" style="--i:5"><span class="mic">Calitativ</span><h3>Magic &amp; Misery</h3><p>La testele cu jucători: ce i-a cucerit, ce i-a enervat.</p></div>
+      <div class="card rv" style="--i:6"><span class="mic">Calitativ</span><h3>Interviuri pe Discord</h3><p>Focus grup și discuții unu la unu.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. CONCURENȚA -->
+<section class="slide" data-parte="III · Piața" aria-label="Concurența">
+  <div class="slide__in">
+    <p class="eticheta rv">03 · Concurența</p>
+    <h2 class="rv" style="--i:1">Cine mai luptă pentru același jucător</h2>
+    <div class="niveluri">
+      <div class="card nivel rv" style="--i:2"><span class="mic">Direct · Moldova</span>
+        <div class="firme">
+          <div class="firma firma--cheie"><b>Paparuda Studio</b><span>Fondat în 2026 la Chișinău. Indie–AA, IP propriu. Investiție pre-seed de peste 4 mil. MDL (≈ 210.000 €).</span></div>
+          <div class="firma"><b>ArtDock</b><span>Fondat în 2022, 47 de oameni, People’s Choice Award la Nordic Game.</span></div>
+          <div class="firma"><b>Midnight.Works</b><span>Peste 100 de titluri: multe jocuri mai mici, alt segment.</span></div>
+          <div class="firma"><b>TroFilm Group</b><span>Lucrează la un joc AAA împreună cu EGOVERSE (Hong Kong).</span></div>
+        </div>
+      </div>
+      <div class="card nivel rv" style="--i:3"><span class="mic">Global</span><h3>Marile studiouri de open-world</h3><p>Concurează pentru același timp și același buget al jucătorului. Nu le batem la buget. Le batem la ceva ce nu au: <strong style="color:var(--text)">o lume din Moldova</strong>.</p></div>
+      <div class="card nivel rv" style="--i:4"><span class="mic">Indirect</span><h3>Tot ce cere timpul liber</h3><p>Netflix, TikTok, jocurile gratuite pe telefon. Orice cere timpul și banii jucătorului.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. FORMULA PAPARUDA -->
+<section class="slide" data-parte="III · Piața" aria-label="Formula succesului">
+  <div class="slide__in">
+    <p class="eticheta rv">03 · „Fură ca un artist”</p>
+    <h2 class="rv" style="--i:1">Le luăm metoda. Și o facem mai bine.</h2>
+    <div class="compara rv" style="--i:2">
+      <div class="compara__rand compara__cap"><div>Ce a demonstrat Paparuda</div><div>Ce aducem noi în plus</div></div>
+      <div class="compara__rand"><div data-col="Paparuda"><b>Investitorii cred în jocurile din Moldova</b><span>Runda pre-seed facilitată de Invest Moldova Agency.</span></div><div data-col="Zmeu Studios"><b>Un concept de joc clar, din prima zi</b><span>Open world: Moldova de azi amestecată cu basmele. Investitorul vede ce cumpără.</span></div></div>
+      <div class="compara__rand"><div data-col="Paparuda"><b>Povestea „de la outsourcing la IP propriu”</b><span>Exact ce voiau să audă investitorii.</span></div><div data-col="Zmeu Studios"><b>Comunitatea de jucători de la început</b><span>Discord, teste cu jucători reali, NPS după fiecare demo, Customer Journey Map.</span></div></div>
+      <div class="compara__rand"><div data-col="Paparuda"><b>O echipă care acoperă tot</b><span>Business, tehnologie, jocuri.</span></div><div data-col="Zmeu Studios"><b>Marketing făcut în casă</b><span>Venim de la Producție multimedia: trailere, sunet, TikTok, campanii.</span></div></div>
+      <div class="compara__rand"><div data-col="Paparuda"><b>Ambiție realistă: indie–AA</b><span>Originalitate și stil, nu scară AAA.</span></div><div data-col="Zmeu Studios"><b>Diaspora ca segment separat</b><span>Un public care așteaptă un joc despre acasă.</span></div></div>
+      <div class="compara__rand"><div data-col="Paparuda"><b>Libertate creativă pentru echipă</b><span>Talentele vin pentru proprietate și influență, nu doar pentru salariu.</span></div><div data-col="Zmeu Studios"><b>Parteneriat concret cu USM</b><span>Stagii, proiecte de laborator, talente formate la noi.</span></div></div>
+    </div>
+    <p class="verdict rv" style="--i:3">Paparuda a demonstrat că se poate. <em>Noi arătăm cum se face mai bine.</em></p>
+  </div>
+</section>
+
+<!-- 15. CONTEXT CJM -->
+<section class="slide" data-parte="IV · Customer journey" aria-label="Contextul hărții">
+  <div class="slide__in">
+    <p class="eticheta rv">04 · Customer Journey Map</p>
+    <h2 class="rv" style="--i:1">Drumul jucătorului, de la trailer la comunitate</h2>
+    <div class="context">
+      <div class="card rv" style="--i:2"><span class="mic">Business model</span><big>B2C / D2C + B2B</big><p>Vânzare digitală pe Steam și în magazinele consolelor. Publisheri ca parteneri.</p></div>
+      <div class="card rv" style="--i:3"><span class="mic">Canale</span><big>Online &amp; Social</big><p>Steam, YouTube, TikTok, Discord, streameri, festivaluri de jocuri.</p></div>
+      <div class="card rv" style="--i:4"><span class="mic">Tipul hărții</span><big>Future State</big><p>Cum vrem să arate experiența, nu cum arată acum: studioul e la început.</p></div>
+    </div>
+    <div class="regula rv" style="--i:5"><q>Always do your best to make it with real customers.</q><p>Harta se validează cu jucători reali, la fiecare demo.</p></div>
+  </div>
+</section>
+
+<!-- 16. HARTA -->
+<section class="slide slide--harta" data-parte="IV · Customer journey" aria-label="Harta călătoriei jucătorului">
+  <div class="slide__in">
+    <p class="eticheta rv">04 · Harta</p>
+    <h2 class="rv" style="--i:1;max-width:none">8 etape, un singur jucător</h2>
+    <div class="harta rv" style="--i:2" tabindex="0" aria-label="Tabel: etapele călătoriei jucătorului">
+      <div class="harta__grila">
+        <div class="cap sus">Etapă</div>
+        <div class="etapa"><i>01</i>Descoperire</div><div class="etapa"><i>02</i>Interes</div><div class="etapa"><i>03</i>Demo</div><div class="etapa"><i>04</i>Cumpărare</div><div class="etapa"><i>05</i>Primele minute</div><div class="etapa"><i>06</i>Joc</div><div class="etapa"><i>07</i>Probleme</div><div class="etapa"><i>08</i>Comunitate</div>
+
+        <div class="cap">Emoție</div>
+        <div class="emotie">
+          <svg class="curba" viewBox="0 0 1336 130" preserveAspectRatio="none" role="img" aria-label="Curba emoției: crește de la descoperire la demo, scade la cumpărare, urcă în joc, cade la probleme și urcă iar în comunitate">
+            <defs>
+              <linearGradient id="gradCurba" x1="0" x2="1"><stop offset="0" stop-color="#ffa46b"/><stop offset=".5" stop-color="#ff6b2c"/><stop offset="1" stop-color="#ffd2b8"/></linearGradient>
+              <linearGradient id="gradZona" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6b2c" stop-opacity=".35"/><stop offset="1" stop-color="#ff6b2c" stop-opacity="0"/></linearGradient>
+            </defs>
+            <line class="axa" x1="0" y1="65" x2="1336" y2="65"/>
+            <path class="zona" d="M83 55 C150 55,180 45,250 40 S380 22,417 22 S520 68,584 72 S690 48,751 45 S850 18,918 16 S1020 110,1085 112 S1190 30,1252 20 L1252 130 L83 130Z"/>
+            <path class="linie" d="M83 55 C150 55,180 45,250 40 S380 22,417 22 S520 68,584 72 S690 48,751 45 S850 18,918 16 S1020 110,1085 112 S1190 30,1252 20"/>
+            <circle cx="83" cy="55" r="6"/><circle cx="250" cy="40" r="6"/><circle cx="417" cy="22" r="6"/><circle cx="584" cy="72" r="6"/><circle cx="751" cy="45" r="6"/><circle class="magic" cx="918" cy="16" r="8"/><circle class="misery" cx="1085" cy="112" r="8"/><circle cx="1252" cy="20" r="6"/>
+            <text x="934" y="20">MAGIC</text><text x="1101" y="116">MISERY</text>
+          </svg>
+        </div>
+
+        <div class="cap">Touchpoint</div>
+        <div>Trailer, streameri, TikTok, festivaluri</div><div>Pagina de Steam (landing page), Discord</div><div>Demo gratuit</div><div>Checkout, prețul</div><div>Instalare, tutorial</div><div>Gameplay, misiuni</div><div>Feedback, reclamații, refund</div><div>Update-uri, DLC, evenimente</div>
+
+        <div class="cap">Jucătorul face / simte</div>
+        <div class="simte">„Ce loc e ăsta? N-am mai văzut așa ceva.”</div><div class="simte">Citește, se uită, pune pe wishlist.</div><div class="simte">Testează gratuit, se convinge.</div><div class="simte">„Merită banii pentru un studio necunoscut?”</div><div class="simte">Primele impresii decid tot.</div><div class="simte">Explorează, se distrează, recunoaște locuri reale.</div><div class="simte">Un bug îi strică o misiune.</div><div class="simte">Recomandă, face clipuri, așteaptă următorul joc.</div>
+
+        <div class="cap">Risc</div>
+        <div class="risc">Se pierde printre mii de jocuri</div><div class="risc">Pagină neclară, nu înțelege genul</div><div class="risc">Demo prea scurt sau cu bug-uri</div><div class="risc">„E scump”</div><div class="risc">Tutorial plictisitor</div><div class="risc">Misiuni repetitive</div><div class="risc">Nu primește răspuns</div><div class="risc">Uită de joc</div>
+
+        <div class="cap">Soluția noastră</div>
+        <div class="sol">Trailer cu momente unice: zmei, sate, Chișinău</div><div class="sol">„Open world inspirat din Moldova”, spus clar</div><div class="sol">Demo lustruit, de 30–60 de minute</div><div class="sol">Preț corect, reducere la lansare pentru wishlist</div><div class="sol">Direct în acțiune, tutorialul ascuns în poveste</div><div class="sol">Teste cu jucători reali, patch-uri rapide</div><div class="sol">Răspuns pe Discord în 24h, notițe publice de patch</div><div class="sol">Update-uri regulate, concursuri pentru fani</div>
+      </div>
+    </div>
+    <p class="derula">← derulează tabelul lateral →</p>
+  </div>
+</section>
+
+<!-- 17. MAGIC & MISERY -->
+<section class="slide" data-parte="IV · Customer journey" aria-label="Magic și misery">
+  <div class="slide__in">
+    <p class="eticheta rv">04 · Magic &amp; Misery</p>
+    <h2 class="rv" style="--i:1">Două momente decid tot</h2>
+    <div class="mm">
+      <div class="card magic rv" style="--i:2"><span class="tip">Magic</span><h3>Jucătorul recunoaște un loc real din Moldova sau întâlnește un personaj din basme într-o lume modernă.</h3><p>Acesta e momentul pe care îl construim în trailer, în demo și în primele minute.</p></div>
+      <div class="card misery rv" style="--i:3"><span class="tip">Misery</span><h3>Un bug care strică o misiune importantă.</h3><p>De aceea testarea cu jucători reali e prioritatea noastră, iar fiecare problemă primește răspuns în 24 de ore.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18. FINAL -->
+<section class="slide final" data-parte="Final" aria-label="Încheiere">
+  <div class="slide__in">
+    <div class="ochi rv" aria-hidden="true"></div>
+    <p class="vechi rv" style="--i:1"><span class="taiat">„Din Moldova nu poți face lucruri mari pentru lume.”</span></p>
+    <p class="nou rv" style="--i:2">Lumea încă n-a jucat Moldova.</p>
+    <p class="multumesc rv" style="--i:3">Zmeu Studios · Mulțumesc · Întrebări?</p>
+  </div>
+</section>
+
+<!-- 19. SURSE -->
+<section class="slide" data-parte="Surse" aria-label="Surse">
+  <div class="slide__in">
+    <p class="eticheta rv">Surse</p>
+    <h2 class="rv" style="--i:1">De unde vin datele</h2>
+    <div class="surse">
+      <a class="conspect rv" style="--i:2" href="/universitate.html#materii"><b>Conspect · Managementul experienței</b><span>Dogma, cele 5 elemente ale fundației, JTBD, segmentul, NPS, Magic &amp; Misery, Customer Journey Map</span></a>
+      <a class="rv" style="--i:3" href="https://tech.eu/2026/04/02/paparuda-studio-lands-eur210k-to-launch-moldovas-next-generation-of-game-development-talent/" target="_blank" rel="noopener"><b>Tech.eu · Paparuda Studio lands €210K</b><span>tech.eu · aprilie 2026</span></a>
+      <a class="rv" style="--i:4" href="https://itkey.media/?p=25572" target="_blank" rel="noopener"><b>How Paparuda Studio Plans to Put Moldova on the Global Game Map</b><span>itkey.media · 2026</span></a>
+      <a class="rv" style="--i:5" href="https://startupcafe.ro/startup-de-jocuri-din-republica-moldova-atrage-finantare-de-circa-200-000-eur-pentru-primul-sau-produs-international-97450" target="_blank" rel="noopener"><b>Startup de jocuri din Moldova atrage finanțare de circa 200.000 €</b><span>startupcafe.ro · 2026</span></a>
+      <a class="rv" style="--i:6" href="https://mitp.md/?p=248" target="_blank" rel="noopener"><b>Moldovan video game creators gain global attention</b><span>mitp.md · ArtDock, TroFilm Group</span></a>
+      <a class="rv" style="--i:7" href="https://en.everybodywiki.com/Midnight.works" target="_blank" rel="noopener"><b>Midnight.Works</b><span>everybodywiki.com</span></a>
+    </div>
+    <div class="autor rv" style="--i:8"><img src="/assets/tudor.jpg" alt=""><span><b>Tudor Mirca</b> · Producție multimedia, PM266 · Universitatea de Stat din Moldova, FJȘC · Managementul experienței, asist. univ. Eugen Boico</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const doc = document.documentElement;
+  document.body.classList.remove("no-js");
+  doc.classList.add("js");
+
+  const slides = [...document.querySelectorAll(".slide")];
+  const total = slides.length;
+  const dd = (n) => String(n).padStart(2, "0");
+  document.getElementById("total").textContent = dd(total);
+  let curent = 0;
+
+  function marcheaza(i) {
+    curent = i;
+    document.getElementById("curent").textContent = dd(i + 1);
+    document.getElementById("parte").textContent = slides[i].dataset.parte || "";
+    document.getElementById("progres").style.width = ((i + 1) / total) * 100 + "%";
+  }
+
+  // Slide-ul activ: cel care ocupă mijlocul ecranului
+  const vazut = new IntersectionObserver((intrari) => {
+    intrari.forEach((intrare) => {
+      if (intrare.isIntersecting) {
+        intrare.target.classList.add("activ");
+        marcheaza(slides.indexOf(intrare.target));
+      }
+    });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  slides.forEach((s) => vazut.observe(s));
+
+  // Apariția: conținutul se aprinde de îndată ce slide-ul intră în ecran
+  const apare = new IntersectionObserver((intrari) => {
+    intrari.forEach((intrare) => { if (intrare.isIntersecting) intrare.target.classList.add("activ"); });
+  }, { threshold: 0.15 });
+  slides.forEach((s) => apare.observe(s));
+
+  const mergi = (i) => {
+    const tinta = slides[Math.max(0, Math.min(total - 1, i))];
+    tinta.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  };
+
+  addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,textarea,select")) return;
+    const inainte = ["ArrowDown", "ArrowRight", "PageDown", " "];
+    const inapoi = ["ArrowUp", "ArrowLeft", "PageUp"];
+    // Săgețile stânga/dreapta derulează tabelul hărții când e în focus
+    if (e.target.closest(".harta") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+    if (inainte.includes(e.key)) { e.preventDefault(); mergi(curent + 1); }
+    else if (inapoi.includes(e.key)) { e.preventDefault(); mergi(curent - 1); }
+    else if (e.key === "Home") { e.preventDefault(); mergi(0); }
+    else if (e.key === "End") { e.preventDefault(); mergi(total - 1); }
+    else if (e.key === "f" || e.key === "F") { comutaEcran(); }
+  });
+
+  function comutaEcran() {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else doc.requestFullscreen && doc.requestFullscreen();
+    } catch (err) {}
+  }
+  document.getElementById("ecran-complet").addEventListener("click", comutaEcran);
+})();
+</script>
+</body>
+</html>
