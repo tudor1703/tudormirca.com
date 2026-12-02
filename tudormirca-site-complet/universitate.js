@@ -442,8 +442,12 @@
     $("#filtre-tip").addEventListener("click", (eveniment) => {
       const filtru = eveniment.target.closest(".filtru");
       if (!filtru) return;
+      // Tipul arată tot ce are tipul ales, din orice materie și semestru
       stare.tip = filtru.dataset.tip;
+      stare.bin = "toate";
       stare.materie = "";
+      stare.cautare = "";
+      $("#camp-cautare").value = "";
       aplicaFiltrele();
     });
   }
