@@ -386,7 +386,7 @@ const DATE = {
         semestru: 1,
         data: "Dec 2026",
         descriere:
-          "Prezentare web pentru Hora Play, un studio de jocuri video din Moldova: dogma pe care o distruge, identitatea, menirea, misiunea, viziunea și impactul, brandbook-ul, segmentarea pieței, concurența, modelul de preț (Penetration Price) și Customer Journey Map al jucătorului.",
+          "Prezentare web pentru Hora Play, un studio de jocuri video din Moldova: dogma pe care o distruge, identitatea, menirea, misiunea, viziunea și impactul, brandbook-ul, segmentarea pieței, concurența, modelul de preț (Skimming Price) și Customer Journey Map al jucătorului.",
         imagine: "universitate/hora-play/img/coperta.jpg",
         alt: "Coperta prezentării: titlul Hora Play lângă logo, o horă de dansatori colorați în jurul unui buton play",
         taguri: ["Customer experience", "Customer Journey Map", "Game dev"],
