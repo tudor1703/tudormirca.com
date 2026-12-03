@@ -176,24 +176,6 @@ p{margin:0}
 .segment .job b{display:block;margin-bottom:2px;color:var(--c);font-weight:700;font-size:.64rem;letter-spacing:.14em}
 .segment h3{font-size:1.04rem}
 
-/* 11. Anti-segment */
-.nu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-.nu h3{color:var(--gri);text-decoration:line-through;text-decoration-color:var(--portocaliu);text-decoration-thickness:3px}
-@media(max-width:760px){.nu{grid-template-columns:1fr}}
-
-/* 12. Metrici */
-.nps{margin-top:28px;padding:22px 24px}
-.scala{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
-.scala span{display:grid;place-items:center;height:46px;border-radius:12px;font-weight:700;font-size:.95rem}
-.scala .d{background:rgba(207,74,42,.13);color:var(--rosu)}.scala .n{background:rgba(233,169,59,.2);color:#9a6a12}.scala .p{background:rgba(62,154,134,.18);color:#25705f}
-.legenda{display:grid;grid-template-columns:7fr 2fr 2fr;gap:6px;margin-top:8px;font-weight:700;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
-.legenda span:nth-child(1){color:var(--rosu)}.legenda span:nth-child(2){color:#9a6a12}.legenda span:nth-child(3){color:#25705f}
-.formula-nps{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 26px;margin-top:16px}
-.formula-nps big{font-weight:800;font-size:clamp(1.5rem,2.7vw,2.2rem);letter-spacing:-.03em;color:var(--verde)}
-.formula-nps big i{font-style:normal;color:var(--turcoaz)}.formula-nps big u{text-decoration:none;color:var(--rosu)}
-.formula-nps p{color:var(--gri)}.formula-nps p b{color:var(--portocaliu)}
-@media(max-width:560px){.scala span{height:36px;font-size:.8rem}}
-
 /* 13. Concurența */
 .niveluri{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin-top:28px}
 .niveluri .mic{color:var(--portocaliu)}
@@ -204,6 +186,32 @@ p{margin:0}
 .firma--cheie{background:rgba(233,169,59,.18);border-color:rgba(233,169,59,.7)}
 .firma--cheie b::after{content:"concurentul principal";margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--portocaliu);color:#fff;font-weight:700;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
 @media(max-width:1000px){.niveluri{grid-template-columns:1fr}}
+
+/* Pricing model */
+.pret{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:24px}
+.pret__de-ce{display:grid;gap:10px}
+.pret__de-ce .card{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:start;padding:14px 18px}
+.pret__de-ce .card p{grid-column:2;margin-top:2px}
+.nr-mic{grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--verde);color:var(--hartie);font-weight:700;font-size:.85rem}
+.pret__de-ce .card:nth-child(2) .nr-mic{background:var(--portocaliu)}.pret__de-ce .card:nth-child(3) .nr-mic{background:var(--turcoaz)}
+.pret__plan{display:flex;flex-direction:column}
+.trepte{flex:1;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:10px;min-height:190px;margin:6px 0 0;padding:0;list-style:none}
+.trepte li{position:relative;display:flex;flex-direction:column;justify-content:flex-start;height:var(--h);padding:12px 10px;border-radius:16px 16px 8px 8px;background:var(--c);color:var(--hartie);text-align:center}
+.js .trepte li{transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.js .activ .trepte li{transform:none}
+.js .activ .trepte li:nth-child(2){transition-delay:.15s}.js .activ .trepte li:nth-child(3){transition-delay:.3s}
+.trepte li:nth-child(2){color:var(--verde)}
+.trepte b{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.trepte span{margin-top:4px;font-weight:600;font-size:.78rem}
+.trepte em{margin-top:2px;font-style:normal;font-size:.68rem;opacity:.85;line-height:1.3}
+.pret__nota{margin-top:12px!important;font-size:.82rem}
+.principii{margin-top:14px;padding:14px 20px;border:1.5px dashed var(--linie-tare);border-radius:20px}
+.principii .mic{margin-bottom:4px}
+.principii p{color:var(--gri);font-size:.9rem}
+.principii b{color:var(--verde);font-weight:600}
+.principii .de-ce-nu{margin-top:4px}
+.principii em{font-style:normal;color:var(--portocaliu);font-weight:600}
+@media(max-width:900px){.pret{grid-template-columns:1fr}}
 
 /* 15. Context CJM */
 .context{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
@@ -307,16 +315,15 @@ p{margin:0}
   h2{font-size:clamp(1.8rem,3.9vw,3.1rem)}
   .eticheta{margin-bottom:12px}
   .lead{margin-top:10px}
-  .grila,.niveluri,.context,.jtbd,.mm,.nu,.surse{margin-top:18px}
+  .grila,.niveluri,.context,.jtbd,.mm,.surse{margin-top:18px}
   .card{padding:16px 18px}
-  .nps{margin-top:18px;padding:16px 20px}
-  .scala span{height:38px}
   .cjm{margin-top:12px}.cjm__rand > div{padding:7px 12px;font-size:.8rem}.cjm__rand--emotii .emotii{height:118px}
+  .pret{margin-top:14px}.pret__de-ce .card{padding:10px 16px}.trepte{min-height:150px}.principii{margin-top:10px;padding:10px 18px}
   .brand{margin-top:14px}.brand__logo img{width:min(100%,230px)}
   .firma{padding:8px 12px}
   .citat{margin-top:14px}
 }
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .fata{opacity:1;transform:translate(-50%,-50%);transition:none}.js .hora__inel,.js .forme span{animation:none}.taiat{transition:none}.js .emotii .linie{stroke-dasharray:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .fata{opacity:1;transform:translate(-50%,-50%);transition:none}.js .trepte li{transform:none;transition:none}.js .hora__inel,.js .forme span{animation:none}.taiat{transition:none}.js .emotii .linie{stroke-dasharray:none;transition:none}}
 @media print{.antet,.puncte,.indiciu,.hartie{display:none}.slide{min-height:auto;page-break-after:always}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -562,45 +569,6 @@ p{margin:0}
   </div>
 </section>
 
-<!-- 11. ANTI-SEGMENT -->
-<section class="slide" data-parte="III · Piața" aria-label="Cine nu e clientul nostru">
-  <div class="forme" aria-hidden="true">
-    <span class="f-pat" style="--s:9px;--cul:var(--portocaliu);right:9%;top:24%;--r:-14deg"></span>
-    <span class="f-cerc" style="--s:7px;--cul:var(--turcoaz);right:20%;bottom:20%;--d:-4s"></span>
-  </div>
-  <div class="slide__in">
-    <p class="eticheta rv"><i></i>03 · Anti-segment</p>
-    <h2 class="rv" style="--i:1">Nu facem jocuri pentru toți.</h2>
-    <p class="lead rv" style="--i:2">Un brand clar nu există pentru toată lumea. În curs, „ne adresăm tuturor” e trăsătura companiilor prinse în <strong>goana după așteptări</strong>.</p>
-    <div class="nu">
-      <div class="card rv" style="--i:3"><h3>Jocuri mobile casual</h3><p>Cu reclame la fiecare nivel.</p></div>
-      <div class="card rv" style="--i:4"><h3>Jocuri de cinci minute</h3><p>Le termini în pauză și le uiți.</p></div>
-      <div class="card rv" style="--i:5"><h3>Clone după trenduri</h3><p>Ce e la modă luna asta, fără poveste.</p></div>
-    </div>
-    <p class="bonus rv" style="--i:6">Noi facem <b>lumi mari</b>, pentru jucători care vor povești.</p>
-  </div>
-</section>
-
-<!-- 12. METRICI -->
-<section class="slide" data-parte="III · Piața" aria-label="Cum măsurăm relevanța">
-  <div class="slide__in">
-    <p class="eticheta rv"><i></i>03 · Măsurători</p>
-    <h2 class="rv" style="--i:1">Cum știm că suntem relevanți</h2>
-    <div class="card nps rv" style="--i:2">
-      <span class="mic">NPS · „Cât de probabil e să recomanzi jocul unui prieten?”</span>
-      <div class="scala" aria-hidden="true"><span class="d">0</span><span class="d">1</span><span class="d">2</span><span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="n">7</span><span class="n">8</span><span class="p">9</span><span class="p">10</span></div>
-      <div class="legenda"><span>Detractori</span><span>Neutri</span><span>Promoteri</span></div>
-      <div class="formula-nps"><big>NPS = <i>P%</i> − <u>D%</u></big><p>La final întrebăm mereu <b>„De ce?”</b>. Acolo e insight-ul.</p></div>
-    </div>
-    <div class="grila g4">
-      <div class="card rv" style="--i:3"><span class="mic">Cantitativ</span><h3>Wishlist-uri pe Steam</h3><p>Metrica principală înainte de lansare.</p></div>
-      <div class="card rv" style="--i:4"><span class="mic">CSAT public</span><h3>Recenzii Steam</h3><p>Ce spun jucătorii după ce cumpără.</p></div>
-      <div class="card rv" style="--i:5"><span class="mic">Calitativ</span><h3>Magic &amp; Misery</h3><p>La testele cu jucători: ce i-a cucerit, ce i-a enervat.</p></div>
-      <div class="card rv" style="--i:6"><span class="mic">Calitativ</span><h3>Interviuri pe Discord</h3><p>Focus grup și discuții unu la unu.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- 13. CONCURENȚA -->
 <section class="slide" data-parte="III · Piața" aria-label="Concurența">
   <div class="slide__in">
@@ -617,6 +585,40 @@ p{margin:0}
       </div>
       <div class="card rv" style="--i:3"><span class="mic">Global</span><h3>Marile studiouri de open-world</h3><p>Concurează pentru același timp și același buget al jucătorului. Nu le batem la buget. Le batem la ceva ce nu au: <strong style="color:var(--verde)">o lume din Moldova</strong>.</p></div>
       <div class="card rv" style="--i:4"><span class="mic">Indirect</span><h3>Tot ce cere timpul liber</h3><p>Netflix, TikTok, jocurile gratuite pe telefon. Orice cere timpul și banii jucătorului.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING MODEL -->
+<section class="slide" data-parte="III · Piața" aria-label="Modelul de preț">
+  <div class="forme" aria-hidden="true">
+    <span class="f-cerc" style="--s:8px;--cul:var(--mustar);right:7%;top:18%"></span>
+    <span class="f-tri" style="--s:10px;--cul:var(--turcoaz);right:16%;top:28%;--r:24deg;--d:-3s"></span>
+  </div>
+  <div class="slide__in">
+    <p class="eticheta rv"><i></i>03 · Pricing model</p>
+    <h2 class="rv" style="--i:1;max-width:none">Penetration Price</h2>
+    <p class="lead rv" style="--i:2"><strong>Din curs:</strong> prețul e setat inițial sub media pieței, cu scopul de a-l ridica pe parcurs. Exemplul de la seminar: Kaufland.</p>
+    <div class="pret">
+      <div class="pret__de-ce">
+        <div class="card rv" style="--i:3"><span class="nr-mic">1</span><h3>Suntem un studio nou</h3><p>Primul joc are de răspuns la „merită banii?”. Un preț mic la lansare scade riscul pentru jucător.</p></div>
+        <div class="card rv" style="--i:4"><span class="nr-mic">2</span><h3>Volumul aduce recenzii</h3><p>Mai mulți jucători înseamnă mai multe recenzii pe Steam, iar recenziile bune aduc următorii jucători.</p></div>
+        <div class="card rv" style="--i:5"><span class="nr-mic">3</span><h3>Construim horă, nu doar vânzări</h3><p>Primii jucători devin comunitatea de pe Discord, cea care ne testează următoarele jocuri.</p></div>
+      </div>
+      <div class="card pret__plan rv" style="--i:3">
+        <span class="mic">Planul de preț</span>
+        <ol class="trepte">
+          <li style="--h:52%;--c:var(--turcoaz)"><b>14,99 €</b><span>Lansare</span><em>bonus pentru cei cu wishlist</em></li>
+          <li style="--h:72%;--c:var(--mustar)"><b>19,99 €</b><span>După recenzii</span><em>prețul complet</em></li>
+          <li style="--h:92%;--c:var(--portocaliu)"><b>+ DLC</b><span>Conținut nou</span><em>preț după valoare</em></li>
+        </ol>
+        <p class="pret__nota">Preț regional pe Steam: mai accesibil în Moldova și România.</p>
+      </div>
+    </div>
+    <div class="principii rv" style="--i:6">
+      <span class="mic">Principii din curs</span>
+      <p><b>Mai multă valoare, nu mai multă reducere</b> · <b>Prețuri pe segmente</b> · <b>Ne cunoaștem costurile înainte de preț</b></p>
+      <p class="de-ce-nu">De ce nu <em>Skimming</em> (ca PlayStation)? Un preț mare din prima merge doar pentru un brand pe care lumea îl știe deja.</p>
     </div>
   </div>
 </section>
@@ -748,7 +750,7 @@ p{margin:0}
     <p class="eticheta rv"><i></i>Surse</p>
     <h2 class="rv" style="--i:1">De unde vin datele</h2>
     <div class="surse">
-      <a class="conspect rv" style="--i:2" href="/universitate.html#materii"><b>Conspect · Managementul experienței</b><span>Dogma, cele 5 elemente ale fundației, JTBD, segmentul, NPS, Magic &amp; Misery, Customer Journey Map</span></a>
+      <a class="conspect rv" style="--i:2" href="/universitate.html#materii"><b>Conspect · Managementul experienței</b><span>Dogma, cele 5 elemente ale fundației, JTBD, segmentul, pricing models, Magic &amp; Misery, Customer Journey Map</span></a>
       <a class="rv" style="--i:3" href="https://tech.eu/2026/04/02/paparuda-studio-lands-eur210k-to-launch-moldovas-next-generation-of-game-development-talent/" target="_blank" rel="noopener"><b>Paparuda Studio lands €210K</b><span>tech.eu · aprilie 2026</span></a>
       <a class="rv" style="--i:4" href="https://itkey.media/?p=25572" target="_blank" rel="noopener"><b>How Paparuda Studio Plans to Put Moldova on the Global Game Map</b><span>itkey.media · 2026</span></a>
       <a class="rv" style="--i:5" href="https://startupcafe.ro/startup-de-jocuri-din-republica-moldova-atrage-finantare-de-circa-200-000-eur-pentru-primul-sau-produs-international-97450" target="_blank" rel="noopener"><b>Startup de jocuri din Moldova atrage finanțare de circa 200.000 €</b><span>startupcafe.ro · 2026</span></a>
