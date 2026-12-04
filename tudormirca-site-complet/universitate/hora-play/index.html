@@ -159,6 +159,23 @@ p{margin:0}
 .impact .card:nth-child(1) .nr{background:var(--verde)}.impact .card:nth-child(2) .nr{background:var(--portocaliu)}.impact .card:nth-child(3) .nr{background:var(--mustar);color:var(--verde)}.impact .card:nth-child(4) .nr{background:var(--turcoaz)}
 @media(max-width:860px){.fundatie{grid-template-columns:1fr}.impact{grid-template-columns:1fr}}
 
+/* Who: echipa în horă */
+.who{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,4vw,64px)}
+.who__hora{position:relative;width:min(100%,calc(100svh - var(--antet) - 90px),600px);aspect-ratio:1;justify-self:center}
+.roata{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.js .roata{animation:hora 90s linear infinite}
+.roata li{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;margin:-8.5% 0 0 -8.5%;transform:rotate(calc(var(--k) * 20deg)) translateY(-205%) rotate(calc(var(--k) * -20deg))}
+.roata span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid var(--hartie);box-shadow:0 0 0 2px var(--cul,var(--verde)),0 10px 22px -12px rgba(27,80,62,.6);background:#fff;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.js .roata span{animation:hora 90s linear infinite reverse}
+.roata li:nth-child(4n+1){--cul:var(--verde)}.roata li:nth-child(4n+2){--cul:var(--portocaliu)}.roata li:nth-child(4n+3){--cul:var(--mustar)}.roata li:nth-child(4n+4){--cul:var(--turcoaz)}
+.roata img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.roata li:hover{z-index:3}
+.roata li:hover img{transform:scale(1.6)}
+.roata li:hover span{transform:scale(1.25)}
+.who__play{position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%)}
+.who__hora:hover .roata,.who__hora:hover .roata span{animation-play-state:paused}
+@media(max-width:860px){.who{grid-template-columns:1fr}.who__hora{width:min(100%,86vw)}}
+
 /* 9. JTBD */
 .jtbd{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
 .jtbd .card{padding:26px}
@@ -303,7 +320,7 @@ p{margin:0}
 .surse b{color:var(--verde);font-weight:600;font-size:.95rem}
 .surse span{color:var(--gri);font-size:.78rem}
 .surse .conspect{background:rgba(233,169,59,.16);border-color:rgba(233,169,59,.6)}
-.autor{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px;padding-top:20px;border-top:1.5px dashed var(--linie-tare);color:var(--gri);font-size:.9rem}
+.autor{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:14px;margin-top:26px;padding-top:20px;border-top:1.5px dashed var(--linie-tare);color:var(--gri);font-size:.9rem}
 .autor img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--mustar)}
 .autor b{color:var(--verde)}
 @media(max-width:700px){.surse{grid-template-columns:1fr}}
@@ -323,7 +340,7 @@ p{margin:0}
   .firma{padding:8px 12px}
   .citat{margin-top:14px}
 }
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .fata{opacity:1;transform:translate(-50%,-50%);transition:none}.js .trepte li{transform:none;transition:none}.js .hora__inel,.js .forme span{animation:none}.taiat{transition:none}.js .emotii .linie{stroke-dasharray:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .roata,.js .roata span{animation:none}.js .fata{opacity:1;transform:translate(-50%,-50%);transition:none}.js .trepte li{transform:none;transition:none}.js .hora__inel,.js .forme span{animation:none}.taiat{transition:none}.js .emotii .linie{stroke-dasharray:none;transition:none}}
 @media print{.antet,.puncte,.indiciu,.hartie{display:none}.slide{min-height:auto;page-break-after:always}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -432,6 +449,22 @@ p{margin:0}
   </div>
 </section>
 
+<!-- WHO: ECHIPA -->
+<section class="slide" data-parte="II · Fundația" aria-label="Who: echipa Hora Play" style="--c:var(--verde)">
+  <div class="slide__in who">
+    <div class="who__text">
+      <p class="eticheta rv"><i></i>Who · Echipa</p>
+      <h2 class="rv" style="--i:1">Oamenii din horă</h2>
+      <p class="lead rv" style="--i:2">Portretele echipei, desenate de mână cu creioane colorate. <strong>18 oameni, o singură horă</strong>: fiecare cu stilul lui, toți prinși în același cerc.</p>
+      <p class="notita rv" style="--i:3"><b>Ca în logo</b><span>Nimeni nu rămâne pe dinafară, iar în mijloc stă butonul „Play”, jocul pe care îl facem împreună.</span></p>
+    </div>
+    <div class="who__hora rv" style="--i:2" role="img" aria-label="18 portrete desenate cu creioane colorate, așezate în cerc în jurul unui buton play">
+      <ol class="roata" aria-hidden="true"><li style="--k:0"><span><img src="img/echipa/01.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:1"><span><img src="img/echipa/02.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:2"><span><img src="img/echipa/03.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:3"><span><img src="img/echipa/04.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:4"><span><img src="img/echipa/05.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:5"><span><img src="img/echipa/06.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:6"><span><img src="img/echipa/07.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:7"><span><img src="img/echipa/08.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:8"><span><img src="img/echipa/09.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:9"><span><img src="img/echipa/10.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:10"><span><img src="img/echipa/11.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:11"><span><img src="img/echipa/12.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:12"><span><img src="img/echipa/13.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:13"><span><img src="img/echipa/14.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:14"><span><img src="img/echipa/15.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:15"><span><img src="img/echipa/16.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:16"><span><img src="img/echipa/17.webp" alt="" width="360" height="360" loading="lazy"></span></li><li style="--k:17"><span><img src="img/echipa/18.webp" alt="" width="360" height="360" loading="lazy"></span></li></ol>
+      <svg class="who__play" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#fbf6ee" stroke="rgba(27,80,62,.15)" stroke-width="1.5"/><path d="M44 39.5Q42.5 38.6 42.5 40.3v19.4q0 1.7 1.5.8l16.6-9.6q1.4-.8 0-1.6Z" fill="#1b503e" stroke="#1b503e" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
 <!-- 5. MENIREA -->
 <section class="slide" data-parte="II · Fundația" aria-label="Menirea" style="--c:var(--portocaliu)">
   <div class="slide__in fundatie">
@@ -510,46 +543,6 @@ p{margin:0}
       <div class="card rv" style="--i:5"><svg class="simbol" viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="9" fill="#e9a93b"/><path d="M18 14v16l12-8Z" fill="#1b503e" stroke="#1b503e" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>O poveste care îl surprinde</h3><p>Ceva ce n-a mai văzut în alte jocuri.</p></div>
     </div>
     <p class="bonus rv" style="--i:6">Jucătorii din Moldova primesc ceva în plus: <b>sentimentul de apartenență</b>. Joci un joc construit din propriile tale trăiri: străzile, oamenii, glumele și nostalgia pe care le cunoști.</p>
-  </div>
-</section>
-
-<!-- BRANDBOOK -->
-<section class="slide" data-parte="II · Brandbook" aria-label="Brandbook Hora Play">
-  <div class="slide__in">
-    <p class="eticheta rv"><i></i>02 · Brandbook</p>
-    <h2 class="rv" style="--i:1;max-width:none">Identitatea vizuală Hora Play</h2>
-    <div class="brand">
-      <div class="card brand__logo rv" style="--i:2">
-        <img src="img/logo.webp" alt="Logo-ul Hora Play: oameni care se țin de mână într-o horă în jurul unui buton play, deasupra numelui" width="615" height="630">
-        <p><b>Hora</b>: oamenii prinși de mână, în cerc. <b>Play</b>: butonul din mijlocul ei. Cercul nu se rupe niciodată: logo-ul apare mereu întreg.</p>
-      </div>
-      <div class="card brand__culori rv" style="--i:3">
-        <span class="mic">Culori</span>
-        <ul>
-          <li><i style="background:#1b503e"></i><b>Verde codru</b><span>#1B503E · titluri, logo</span></li>
-          <li><i style="background:#df6b2f"></i><b>Portocaliu jar</b><span>#DF6B2F · accent</span></li>
-          <li><i style="background:#e9a93b"></i><b>Galben muștar</b><span>#E9A93B · evidențieri</span></li>
-          <li><i style="background:#3e9a86"></i><b>Turcoaz</b><span>#3E9A86 · secundar</span></li>
-          <li><i style="background:#f5ecdf;box-shadow:inset 0 0 0 1.5px rgba(27,80,62,.2)"></i><b>Crem hârtie</b><span>#F5ECDF · fundal</span></li>
-        </ul>
-      </div>
-      <div class="card brand__font rv" style="--i:4">
-        <span class="mic">Tipografie</span>
-        <p class="aa">Aa</p>
-        <p class="font-nume">Poppins</p>
-        <p class="font-greutati"><b style="font-weight:800">ExtraBold</b> titluri · <b style="font-weight:600">SemiBold</b> etichete · Regular text</p>
-      </div>
-      <div class="card brand__forme rv" style="--i:5">
-        <span class="mic">Forme</span>
-        <div class="forme-mici" aria-hidden="true"><i class="c" style="background:#df6b2f"></i><i class="t"></i><i class="p" style="background:#3e9a86"></i><i class="c" style="background:#1b503e"></i></div>
-        <p>Cerc, triunghi, pătrat: simple, ca piesele unui joc.</p>
-      </div>
-      <div class="card brand__ton rv" style="--i:6">
-        <span class="mic">Tonul vocii</span>
-        <div class="ton"><span>Cald</span><span>Jucăuș</span><span>Mândru de acasă</span></div>
-        <p class="slogan">„Intră în horă.”</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -712,6 +705,46 @@ p{margin:0}
   </div>
 </section>
 
+<!-- BRANDBOOK -->
+<section class="slide" data-parte="IV · Brandbook" aria-label="Brandbook Hora Play">
+  <div class="slide__in">
+    <p class="eticheta rv"><i></i>04 · Brandbook</p>
+    <h2 class="rv" style="--i:1;max-width:none">Identitatea vizuală Hora Play</h2>
+    <div class="brand">
+      <div class="card brand__logo rv" style="--i:2">
+        <img src="img/logo.webp" alt="Logo-ul Hora Play: oameni care se țin de mână într-o horă în jurul unui buton play, deasupra numelui" width="615" height="630">
+        <p><b>Hora</b>: oamenii prinși de mână, în cerc. <b>Play</b>: butonul din mijlocul ei. Cercul nu se rupe niciodată: logo-ul apare mereu întreg.</p>
+      </div>
+      <div class="card brand__culori rv" style="--i:3">
+        <span class="mic">Culori</span>
+        <ul>
+          <li><i style="background:#1b503e"></i><b>Verde codru</b><span>#1B503E · titluri, logo</span></li>
+          <li><i style="background:#df6b2f"></i><b>Portocaliu jar</b><span>#DF6B2F · accent</span></li>
+          <li><i style="background:#e9a93b"></i><b>Galben muștar</b><span>#E9A93B · evidențieri</span></li>
+          <li><i style="background:#3e9a86"></i><b>Turcoaz</b><span>#3E9A86 · secundar</span></li>
+          <li><i style="background:#f5ecdf;box-shadow:inset 0 0 0 1.5px rgba(27,80,62,.2)"></i><b>Crem hârtie</b><span>#F5ECDF · fundal</span></li>
+        </ul>
+      </div>
+      <div class="card brand__font rv" style="--i:4">
+        <span class="mic">Tipografie</span>
+        <p class="aa">Aa</p>
+        <p class="font-nume">Poppins</p>
+        <p class="font-greutati"><b style="font-weight:800">ExtraBold</b> titluri · <b style="font-weight:600">SemiBold</b> etichete · Regular text</p>
+      </div>
+      <div class="card brand__forme rv" style="--i:5">
+        <span class="mic">Forme</span>
+        <div class="forme-mici" aria-hidden="true"><i class="c" style="background:#df6b2f"></i><i class="t"></i><i class="p" style="background:#3e9a86"></i><i class="c" style="background:#1b503e"></i></div>
+        <p>Cerc, triunghi, pătrat: simple, ca piesele unui joc.</p>
+      </div>
+      <div class="card brand__ton rv" style="--i:6">
+        <span class="mic">Tonul vocii</span>
+        <div class="ton"><span>Cald</span><span>Jucăuș</span><span>Mândru de acasă</span></div>
+        <p class="slogan">„Intră în horă.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 17. MAGIC & MISERY -->
 <section class="slide" data-parte="IV · Customer journey" aria-label="Magic și misery">
   <div class="forme" aria-hidden="true">
@@ -757,7 +790,7 @@ p{margin:0}
       <a class="rv" style="--i:6" href="https://mitp.md/?p=248" target="_blank" rel="noopener"><b>Moldovan video game creators gain global attention</b><span>mitp.md · ArtDock, TroFilm Group</span></a>
       <a class="rv" style="--i:7" href="https://en.everybodywiki.com/Midnight.works" target="_blank" rel="noopener"><b>Midnight.Works</b><span>everybodywiki.com</span></a>
     </div>
-    <div class="autor rv" style="--i:8"><img src="/assets/tudor.jpg" alt=""><span><b>Tudor Mirca</b> · Producție multimedia, PM266 · Universitatea de Stat din Moldova, FJȘC · Managementul experienței, asist. univ. Eugen Boico</span></div>
+    <div class="autor rv" style="--i:8"><img src="/assets/tudor.jpg" alt=""><span><b>Tudor Mirca</b> · Producție multimedia, PM-266 · Universitatea de Stat din Moldova, FJȘC · Managementul experienței, asist. univ. Eugen Boico</span></div>
   </div>
 </section>
 
