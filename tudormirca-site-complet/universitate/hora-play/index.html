@@ -311,13 +311,25 @@ p{margin:0}
 @media(max-width:560px){.notita{flex-direction:column;align-items:flex-start;gap:8px}}
 
 /* 18. Final */
-.final{text-align:center}
-.final .slide__in{display:flex;flex-direction:column;align-items:center}
-.final .hora{width:min(34vh,230px);margin-bottom:28px}
-.final .vechi{color:var(--gri);font-size:clamp(1rem,1.8vw,1.45rem);font-weight:600}
-.final .nou{margin-top:12px;font-size:clamp(2.8rem,8vw,7rem);font-weight:800;letter-spacing:-.055em;line-height:.95;color:var(--verde)}
+.final .slide__in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,72px)}
+.final__text{display:flex;flex-direction:column;align-items:flex-start}
+.final .hora{width:clamp(86px,13vh,128px);margin-bottom:clamp(14px,3vh,26px)}
+.final .vechi{color:var(--gri);font-size:clamp(1rem,1.6vw,1.35rem);font-weight:600}
+.final .nou{margin-top:12px;font-size:clamp(2.6rem,min(6.4vw,12vh),6.4rem);font-weight:800;letter-spacing:-.055em;line-height:.95;color:var(--verde);text-wrap:balance}
 .final .nou span{color:var(--portocaliu)}
-.final .multumesc{margin-top:26px;color:var(--gri);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.final .nou .nb{font-style:normal;white-space:nowrap}
+.final .multumesc{margin-top:clamp(18px,3.4vh,30px);color:var(--gri);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+/* Fotografia de final: Tudor cu jocurile Hora Play */
+.final__foto{position:relative;justify-self:center;margin:0;height:min(calc(100svh - var(--antet) - 84px),780px);aspect-ratio:768/976}
+.final__foto::before{content:"";position:absolute;inset:8% -14% 10% -12%;z-index:-1;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(233,169,59,.45),rgba(233,169,59,0) 68%)}
+.final__foto img{width:100%;height:100%;object-fit:cover;border:7px solid var(--hartie);border-radius:28px;box-shadow:0 2px 0 rgba(255,255,255,.7) inset,0 34px 60px -30px rgba(27,80,62,.65);transform:rotate(2.2deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.final__foto:hover img{transform:rotate(0) scale(1.02)}
+.final__foto figcaption{position:absolute;left:-18px;bottom:9%;padding:8px 14px;border-radius:999px;background:var(--verde);color:var(--hartie);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 12px 24px -14px rgba(27,80,62,.8);transform:rotate(-4deg)}
+@media(max-width:860px){
+  .final .slide__in{grid-template-columns:1fr;gap:30px}
+  .final__foto{height:auto;width:min(84vw,420px)}
+  .final__foto figcaption{left:-10px}
+}
 
 /* 19. Surse */
 .surse{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
@@ -775,16 +787,22 @@ p{margin:0}
 <!-- 18. FINAL -->
 <section class="slide final" data-parte="Final" aria-label="Încheiere">
   <div class="forme" aria-hidden="true">
-    <span class="f-tri" style="--s:12px;--cul:var(--portocaliu);left:12%;top:24%;--r:-18deg"></span>
-    <span class="f-cerc" style="--s:9px;--cul:var(--turcoaz);right:12%;top:30%;--d:-2s"></span>
-    <span class="f-pat" style="--s:8px;--cul:var(--mustar);left:18%;bottom:18%;--r:20deg;--d:-5s"></span>
-    <span class="f-cerc" style="--s:6px;--cul:var(--verde);right:20%;bottom:16%;--d:-7s"></span>
+    <span class="f-tri" style="--s:12px;--cul:var(--portocaliu);left:30%;top:22%;--r:-18deg"></span>
+    <span class="f-cerc" style="--s:9px;--cul:var(--turcoaz);left:46%;top:18%;--d:-2s"></span>
+    <span class="f-pat" style="--s:8px;--cul:var(--mustar);left:40%;bottom:8%;--r:20deg;--d:-5s"></span>
+    <span class="f-cerc" style="--s:6px;--cul:var(--verde);left:52%;bottom:14%;--d:-7s"></span>
   </div>
   <div class="slide__in">
-    <div class="hora rv" data-hora aria-hidden="true"></div>
-    <p class="vechi rv" style="--i:1"><span class="taiat">„Moldovenii nu pot lansa jocuri de top.”</span></p>
-    <p class="nou rv" style="--i:2">Lumea încă n-a jucat <span>Moldova.</span></p>
-    <p class="multumesc rv" style="--i:3">Hora Play · Mulțumesc · Întrebări?</p>
+    <div class="final__text">
+      <div class="hora rv" data-hora aria-hidden="true"></div>
+      <p class="vechi rv" style="--i:1"><span class="taiat">„Moldovenii nu pot lansa jocuri de top.”</span></p>
+      <p class="nou rv" style="--i:2">Lumea încă <i class="nb">n-a jucat</i> <span>Moldova.</span></p>
+      <p class="multumesc rv" style="--i:3">Hora Play · Mulțumesc · Întrebări?</p>
+    </div>
+    <figure class="final__foto rv" style="--i:3">
+      <img src="img/final.webp" alt="Tudor Mirca întinde spre public două cutii de joc Hora Play" width="768" height="976">
+      <figcaption>Intră în horă</figcaption>
+    </figure>
   </div>
 </section>
 
