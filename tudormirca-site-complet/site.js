@@ -33,6 +33,10 @@
   // „Pe unde am lucrat” apare doar când data.js / adminul o cere și are ce arăta
   const arataExperienta = DATE_SITE.arataExperienta !== false && experienta.length > 0;
   const arataParcurs = parcurs.length + cursuri.length + platforme.length > 0;
+  // „Dincolo de muncă”: piesele mele preferate din Spotify (data.js → dincolo.piese)
+  const dincolo = DATE_SITE.dincolo || {};
+  const piese = (Array.isArray(dincolo.piese) ? dincolo.piese : []).filter((p) => p && typeof p.titlu === "string" && p.titlu.trim());
+  const arataDincolo = piese.length > 0;
   // Secvența de pe monitorul studioului (clipuri care pornesc odată cu capul de redare)
   const secventa = (Array.isArray(DATE_SITE.secventa) ? DATE_SITE.secventa : []).filter(
     (c) => c && typeof c.media === "string" && c.media.trim() && !c.media.includes("[DE COMPLETAT]")
@@ -157,6 +161,7 @@
     { id: "creatii", nume: "Creații" },
     arataParcurs && { id: "parcurs", nume: "Parcurs" },
     arataExperienta && { id: "experienta", nume: "Experiență" },
+    arataDincolo && { id: "dincolo", nume: "Dincolo de muncă" },
     { id: "contact", nume: "Contact" },
   ].filter(Boolean);
 
@@ -641,6 +646,261 @@
   /* ------------------------------------------------------------------------
      7. CONTACT ȘI FOOTER
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     8b. DINCOLO DE MUNCĂ: piesele mele din Spotify, într-un carusel 3D
+     Copertele se rotesc ca un cover flow. Piesa din mijloc se ascultă prin
+     playerul oficial Spotify (iFrame API): un preview de 30 s pentru oricine
+     și piesa întreagă pentru cine e logat în Spotify în același browser.
+     ------------------------------------------------------------------------ */
+  function afiseazaDincolo() {
+    const sectiune = $("#dincolo");
+    if (!sectiune) return;
+    if (!arataDincolo) {
+      sectiune.remove();
+      return;
+    }
+
+    $("#titlu-dincolo").textContent = curat(dincolo.titlu) || "Dincolo de muncă";
+    const descriere = $("#dincolo-text");
+    descriere.innerHTML = text(dincolo.text);
+    descriere.hidden = !curat(dincolo.text);
+
+    const cutie = $("#muzica");
+    const scena = $("#muzica-scena");
+    const lista = $("#muzica-coperti");
+    const total = piese.length;
+    const linkPlaylist = curat(dincolo.playlist) || "https://open.spotify.com";
+    const linkPiesa = (p) => (curat(p.id) ? "https://open.spotify.com/track/" + curat(p.id) : linkPlaylist);
+    // Spotify dă aceeași copertă în 640 px (b273) și în 300 px (1e02)
+    const mare = (p) => curat(p.coperta);
+    const mica = (p) => mare(p).replace("ab67616d0000b273", "ab67616d00001e02");
+
+    lista.innerHTML = piese
+      .map(
+        (p, i) => `
+        <li class="coperta">
+          <button class="coperta__buton" type="button" tabindex="-1" data-i="${i}" aria-label="${escapa(`Locul ${i + 1}: ${p.titlu}${p.artist ? ", " + p.artist : ""}`)}">
+            <img alt="" width="300" height="300" decoding="async" draggable="false">
+            <span class="coperta__loc">#${i + 1}</span>
+            <span class="coperta__info"><b>${text(p.titlu)}</b><span>${text(p.artist)}</span></span>
+          </button>
+        </li>`
+      )
+      .join("");
+    const carduri = $$("#muzica-coperti .coperta");
+    let curent = 0;
+
+    // Așază copertele în jurul celei din mijloc
+    function aseaza() {
+      const latime = scena.clientWidth || 1000;
+      const mobil = latime < 640;
+      const vecini = mobil ? 2 : 3;
+      const primul = mobil ? latime * 0.3 : Math.min(latime * 0.24, 300);
+      const pas = mobil ? latime * 0.1 : Math.min(latime * 0.08, 104);
+      carduri.forEach((card, i) => {
+        const d = i - curent;
+        const ad = Math.min(Math.abs(d), vecini + 1);
+        const semn = Math.sign(d);
+        const x = ad === 0 ? 0 : semn * (primul + (ad - 1) * pas);
+        const z = ad === 0 ? 0 : -170 - (ad - 1) * 80;
+        const r = ad === 0 ? 0 : -semn * 48;
+        card.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z}px) rotateY(${r}deg)`;
+        card.style.zIndex = String(100 - Math.abs(d));
+        card.style.opacity = Math.abs(d) > vecini ? "0" : "1";
+        card.style.visibility = Math.abs(d) > vecini + 1 ? "hidden" : "";
+        card.classList.toggle("activa", d === 0);
+        if (Math.abs(d) <= vecini + 1) {
+          const img = card.querySelector("img");
+          if (!img.getAttribute("src")) {
+            const p = piese[i];
+            if (mare(p)) {
+              img.srcset = `${mica(p)} 300w, ${mare(p)} 640w`;
+              img.sizes = "(max-width: 700px) 220px, 330px";
+              img.src = mica(p);
+            } else img.src = "assets/placeholder.svg";
+          }
+        }
+      });
+      $("#muzica-inapoi").disabled = curent === 0;
+      $("#muzica-inainte").disabled = curent === total - 1;
+    }
+
+    function informatii() {
+      const p = piese[curent];
+      $("#muzica-pozitie").textContent = `#${curent + 1} din ${total}`;
+      $("#muzica-link").href = linkPiesa(p);
+      $("#muzica-anunt").textContent = `Locul ${curent + 1} din ${total}: ${curat(p.titlu)}${p.artist ? ", " + curat(p.artist) : ""}`;
+      carduri.forEach((card, i) => card.querySelector("button").setAttribute("aria-current", i === curent ? "true" : "false"));
+    }
+
+    /* --- Playerul oficial Spotify --------------------------------------- */
+    let controller = null;
+    let apiCerut = false;
+    let seReda = false;
+    let redaDupaIncarcare = false;
+    let ultimaPozitie = 0;
+    let ultimaDurata = 0;
+    const uri = (i) => (curat(piese[i].id) ? "spotify:track:" + curat(piese[i].id) : "");
+
+    function stare(reda) {
+      seReda = reda;
+      cutie.classList.toggle("se-reda", reda);
+      // După prima piesă pornită, playerul Spotify rămâne vizibil sub butoane
+      if (reda) cutie.classList.add("a-pornit");
+      $("#muzica-reda").setAttribute("aria-label", reda ? "Pune pauză" : "Ascultă piesa");
+    }
+
+    function redaCandEGata() {
+      if (!controller) return;
+      redaDupaIncarcare = true;
+      setTimeout(() => {
+        if (!redaDupaIncarcare) return;
+        redaDupaIncarcare = false;
+        controller.play();
+      }, 1400);
+    }
+
+    function incarcaApi() {
+      if (apiCerut || !uri(curent)) return;
+      apiCerut = true;
+      cutie.classList.add("se-incarca");
+      const anterior = window.onSpotifyIframeApiReady;
+      window.onSpotifyIframeApiReady = (IFrameAPI) => {
+        if (typeof anterior === "function") anterior(IFrameAPI);
+        IFrameAPI.createController($("#muzica-embed-tinta"), { uri: uri(curent), width: "100%", height: 80 }, (c) => {
+          controller = c;
+          cutie.classList.remove("se-incarca");
+          c.addListener("ready", () => {
+            if (!redaDupaIncarcare) return;
+            redaDupaIncarcare = false;
+            c.play();
+          });
+          c.addListener("playback_update", (e) => {
+            const d = (e && e.data) || {};
+            const pauza = Boolean(d.isPaused);
+            // Piesa s-a terminat: trecem singuri la următoarea
+            if (seReda && pauza && ultimaDurata > 0 && ultimaPozitie >= ultimaDurata - 1500 && curent < total - 1) {
+              stare(false);
+              mergiLa(curent + 1, true);
+              return;
+            }
+            ultimaPozitie = Number(d.position) || 0;
+            ultimaDurata = Number(d.duration) || 0;
+            stare(!pauza);
+          });
+          if (redaDupaIncarcare) redaCandEGata();
+        });
+      };
+      const script = document.createElement("script");
+      script.src = "https://open.spotify.com/embed/iframe-api/v1";
+      script.async = true;
+      script.onerror = () => cutie.classList.remove("se-incarca");
+      document.body.appendChild(script);
+    }
+
+    function mergiLa(index, reda) {
+      const nou = Math.max(0, Math.min(total - 1, index));
+      if (nou === curent) return;
+      const continua = reda || seReda;
+      curent = nou;
+      aseaza();
+      informatii();
+      if (controller && uri(curent)) {
+        ultimaPozitie = 0;
+        ultimaDurata = 0;
+        controller.loadUri(uri(curent));
+        if (continua) redaCandEGata();
+        else stare(false);
+      }
+    }
+
+    function comutaRedarea() {
+      if (!controller) {
+        redaDupaIncarcare = true;
+        incarcaApi();
+        return;
+      }
+      controller.togglePlay();
+    }
+
+    /* --- Comenzi: butoane, click pe coperte, tastatură, swipe, trackpad --- */
+    $("#muzica-inapoi").addEventListener("click", () => mergiLa(curent - 1));
+    $("#muzica-inainte").addEventListener("click", () => mergiLa(curent + 1));
+    $("#muzica-reda").addEventListener("click", comutaRedarea);
+
+    let trasa = false;
+    lista.addEventListener("click", (eveniment) => {
+      const buton = eveniment.target.closest("[data-i]");
+      if (!buton || trasa) return;
+      const i = Number(buton.dataset.i);
+      if (i === curent) comutaRedarea();
+      else mergiLa(i);
+    });
+
+    scena.addEventListener("keydown", (eveniment) => {
+      const taste = { ArrowLeft: -1, ArrowRight: 1 };
+      if (eveniment.key in taste) {
+        eveniment.preventDefault();
+        mergiLa(curent + taste[eveniment.key]);
+      } else if (eveniment.key === "Home" || eveniment.key === "End") {
+        eveniment.preventDefault();
+        mergiLa(eveniment.key === "Home" ? 0 : total - 1);
+      } else if (eveniment.key === "Enter" || eveniment.key === " ") {
+        eveniment.preventDefault();
+        comutaRedarea();
+      }
+    });
+
+    let startX = null;
+    scena.addEventListener("pointerdown", (eveniment) => {
+      startX = eveniment.clientX;
+      trasa = false;
+    });
+    scena.addEventListener("pointermove", (eveniment) => {
+      if (startX !== null && Math.abs(eveniment.clientX - startX) > 12) trasa = true;
+    });
+    const gataTras = (eveniment) => {
+      if (startX === null) return;
+      const dx = eveniment.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) mergiLa(curent - Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / 140)));
+      setTimeout(() => (trasa = false), 0);
+    };
+    scena.addEventListener("pointerup", gataTras);
+    scena.addEventListener("pointercancel", () => (startX = null));
+
+    let ultimaRotita = 0;
+    scena.addEventListener(
+      "wheel",
+      (eveniment) => {
+        if (Math.abs(eveniment.deltaX) <= Math.abs(eveniment.deltaY) || Math.abs(eveniment.deltaX) < 6) return;
+        eveniment.preventDefault();
+        const acum = performance.now();
+        if (acum - ultimaRotita < 260) return;
+        ultimaRotita = acum;
+        mergiLa(curent + Math.sign(eveniment.deltaX));
+      },
+      { passive: false }
+    );
+
+    window.addEventListener("resize", aseaza);
+    aseaza();
+    informatii();
+
+    // Playerul Spotify se încarcă abia când secțiunea se apropie de ecran
+    if ("IntersectionObserver" in window) {
+      const vedere = new IntersectionObserver(
+        ([intrare]) => {
+          if (!intrare.isIntersecting) return;
+          vedere.disconnect();
+          incarcaApi();
+        },
+        { rootMargin: "400px 0px" }
+      );
+      vedere.observe(cutie);
+    } else incarcaApi();
+  }
+
   function afiseazaContact() {
     const { email, lista, cv } = retele();
     $("#titlu-contact").innerHTML = text(contact.titlu || "Hai să lucrăm împreună");
@@ -678,6 +938,7 @@
   afiseazaProiecte();
   afiseazaParcurs();
   afiseazaExperienta();
+  afiseazaDincolo();
   afiseazaContact();
 
   // Titlurile de secțiune, despărțite în cuvinte
