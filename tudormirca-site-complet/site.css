@@ -2896,6 +2896,397 @@ main:focus {
   }
 }
 
+/* Subtitlurile din „Dincolo de muncă”: Ce ascult / Cât alerg */
+.dincolo__subtitlu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: clamp(40px, 6vw, 64px) 0 clamp(8px, 1.6vw, 18px);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.dincolo__subtitlu .iconita {
+  width: 22px;
+  height: 22px;
+}
+
+.dincolo__icon-spotify {
+  color: #1ed760;
+}
+
+.dincolo__icon-strava {
+  color: #fc4c02;
+}
+
+/* ---------- 12c. ALERGĂRILE MELE (Strava) ------------------------------- */
+.alergari {
+  margin-top: clamp(24px, 4vw, 56px);
+}
+
+.alergari__text {
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--text-gri);
+  text-align: center;
+}
+
+.alergari__cifre {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 1000px;
+  margin: clamp(26px, 4vw, 44px) auto 0;
+  border-top: 1px solid var(--linie);
+  border-bottom: 1px solid var(--linie);
+}
+
+.alergari__cifra {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: clamp(16px, 2.4vw, 26px) clamp(10px, 1.6vw, 20px);
+  text-align: center;
+}
+
+.alergari__cifra + .alergari__cifra {
+  border-left: 1px solid var(--linie);
+}
+
+.alergari__cifra dd {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.alergari__cifra:first-child dd {
+  color: var(--accent);
+}
+
+.alergari__cifra dt {
+  color: var(--text-gri);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Graficul cu km pe lună */
+.alergari__luni {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(6px, 1.2vw, 14px);
+  max-width: 1000px;
+  height: clamp(150px, 16vw, 200px);
+  margin: clamp(28px, 4vw, 44px) auto 0;
+}
+
+.alergari__luna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 100%;
+}
+
+.alergari__bara {
+  width: 100%;
+  max-width: 54px;
+  height: calc(var(--h) * (100% - 44px));
+  min-height: 3px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1));
+  transform-origin: bottom;
+}
+
+.alergari__luna--top .alergari__bara {
+  background: linear-gradient(180deg, #ff8a4c, var(--accent));
+  box-shadow: 0 12px 34px -10px rgba(255, 107, 44, 0.6);
+}
+
+.alergari__luna--goala .alergari__bara {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.alergari__luna-km {
+  min-height: 1em;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.alergari__luna--top .alergari__luna-km {
+  color: var(--accent);
+}
+
+.alergari__luna-nume {
+  color: var(--text-gri);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.alergari__luni .alergari__bara {
+  transform: scaleY(0);
+  transition: transform 1s var(--lin) calc(var(--k) * 60ms);
+}
+
+.alergari__luni .alergari__luna-km {
+  opacity: 0;
+  transition: opacity 0.6s ease calc(0.5s + var(--k) * 60ms);
+}
+
+.alergari__luni.e-vizibil .alergari__bara {
+  transform: none;
+}
+
+.alergari__luni.e-vizibil .alergari__luna-km {
+  opacity: 1;
+}
+
+/* Șirul de carduri cu trasee */
+.alergari__sir-cutie {
+  margin-top: clamp(34px, 5vw, 56px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+.alergari__sir {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 6px 28px 18px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 28px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.alergari__sir::-webkit-scrollbar {
+  display: none;
+}
+
+.alergare {
+  flex: none;
+  width: clamp(230px, 22vw, 270px);
+  scroll-snap-align: start;
+}
+
+.alergare__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--linie);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  color: var(--text);
+  transition: transform 0.5s var(--lin), border-color 0.4s ease, background-color 0.4s ease;
+}
+
+a.alergare__card:hover {
+  border-color: rgba(255, 107, 44, 0.45);
+  transform: translateY(-4px);
+}
+
+.alergare__harta {
+  position: relative;
+  aspect-ratio: 1.15;
+  margin: 8px 8px 0;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 107, 44, 0.12), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px),
+    #0d0d11;
+}
+
+.alergare__harta svg {
+  position: absolute;
+  inset: 12% 14% 16%;
+  width: 72%;
+  height: 72%;
+  overflow: visible;
+}
+
+.alergare__harta path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.alergare__urma {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 6;
+}
+
+.alergare__linie {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 6px rgba(255, 107, 44, 0.55));
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.alergari__sir:not(.e-vizibil) .alergare__linie {
+  stroke-dashoffset: 1;
+}
+
+.alergari__sir.e-vizibil .alergare__linie {
+  animation: alergare-deseneaza 1.8s var(--lin) both;
+  animation-delay: calc(var(--k) * 110ms);
+}
+
+a.alergare__card:hover .alergare__linie {
+  animation: alergare-deseneaza 1.4s var(--lin) both;
+}
+
+@keyframes alergare-deseneaza {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.alergare__km {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.alergare__km small {
+  color: var(--text-gri);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.alergare__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px 0;
+}
+
+.alergare__text b {
+  overflow: hidden;
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alergare__text span {
+  color: var(--text-gri);
+  font-size: 0.84rem;
+}
+
+.alergare__date {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 14px 16px 16px;
+}
+
+.alergare__date dt {
+  color: var(--text-gri);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.alergare__date dd {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.alergari__jos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 10px auto 0;
+  padding: 0 4px;
+}
+
+.alergari__sageata-stanga {
+  transform: scaleX(-1);
+}
+
+.alergari__profil .iconita {
+  color: #fc4c02;
+}
+
+@media (max-width: 760px) {
+  .alergari__cifre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .alergari__cifra + .alergari__cifra {
+    border-left: 0;
+  }
+
+  .alergari__cifra:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--linie);
+  }
+
+  .alergari__cifra:nth-child(odd):not(:first-child) {
+    border-left: 1px solid var(--linie);
+  }
+
+  .alergari__luna-km {
+    font-size: 0.6rem;
+  }
+
+  .alergari__luna-nume {
+    font-size: 0.6rem;
+  }
+
+  .alergari__sir {
+    padding-inline: 20px;
+    scroll-padding: 0 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alergari__luni .alergari__bara,
+  .alergari__luni .alergari__luna-km {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .alergari__sir .alergare__linie,
+  a.alergare__card:hover .alergare__linie {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
 /* ---------- 13. CONTACT ȘI FOOTER ---------------------------------------- */
 .sectiune--contact {
   padding-bottom: clamp(60px, 8vw, 110px);

@@ -36,7 +36,10 @@
   // „Dincolo de muncă”: piesele mele preferate din Spotify (data.js → dincolo.piese)
   const dincolo = DATE_SITE.dincolo || {};
   const piese = (Array.isArray(dincolo.piese) ? dincolo.piese : []).filter((p) => p && typeof p.titlu === "string" && p.titlu.trim());
-  const arataDincolo = piese.length > 0;
+  const alergari = (dincolo.alergari && Array.isArray(dincolo.alergari.lista) ? dincolo.alergari.lista : []).filter(
+    (a) => a && Number(a.km) > 0
+  );
+  const arataDincolo = piese.length > 0 || alergari.length > 0;
   // Secvența de pe monitorul studioului (clipuri care pornesc odată cu capul de redare)
   const secventa = (Array.isArray(DATE_SITE.secventa) ? DATE_SITE.secventa : []).filter(
     (c) => c && typeof c.media === "string" && c.media.trim() && !c.media.includes("[DE COMPLETAT]")
@@ -665,6 +668,13 @@
     descriere.innerHTML = text(dincolo.text);
     descriere.hidden = !curat(dincolo.text);
 
+    afiseazaAlergari();
+    if (!piese.length) {
+      $("#muzica-subtitlu").remove();
+      $("#muzica").remove();
+      return;
+    }
+
     const cutie = $("#muzica");
     const scena = $("#muzica-scena");
     const lista = $("#muzica-coperti");
@@ -899,6 +909,151 @@
       );
       vedere.observe(cutie);
     } else incarcaApi();
+  }
+
+  /* ------------------------------------------------------------------------
+     8c. ALERGĂRILE MELE (Strava): cifrele anului, km pe lună și traseele
+     ------------------------------------------------------------------------ */
+  function afiseazaAlergari() {
+    const bloc = $("#alergari");
+    if (!bloc) return;
+    if (!alergari.length) {
+      bloc.remove();
+      return;
+    }
+    const info = dincolo.alergari || {};
+    $("#alergari-titlu").textContent = curat(info.titlu) || "Cât alerg";
+    const descriere = $("#alergari-text");
+    descriere.innerHTML = text(info.text);
+    descriere.hidden = !curat(info.text);
+    const profil = $("#alergari-profil");
+    if (curat(info.profil)) profil.href = curat(info.profil);
+    else profil.remove();
+
+    const numar = (n, zecimale = 0) =>
+      new Intl.NumberFormat("ro-RO", { minimumFractionDigits: zecimale, maximumFractionDigits: zecimale }).format(n);
+    const dataScurta = (iso) => {
+      const d = new Date(String(iso || ""));
+      return isNaN(d) ? "" : new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short", year: "numeric" }).format(d);
+    };
+    const durata = (sec) => {
+      const h = Math.floor(sec / 3600);
+      const m = Math.round((sec % 3600) / 60);
+      return h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
+    };
+    const ritm = (sec, km) => {
+      if (!km) return "–";
+      const p = Math.round(sec / km);
+      return `${Math.floor(p / 60)}:${String(p % 60).padStart(2, "0")} /km`;
+    };
+
+    // Cele mai noi primele
+    const lista = alergari.slice().sort((a, b) => String(b.data).localeCompare(String(a.data)));
+    const totalKm = lista.reduce((t, a) => t + Number(a.km), 0);
+    const totalTimp = lista.reduce((t, a) => t + (Number(a.timp) || 0), 0);
+    const totalUrcare = lista.reduce((t, a) => t + (Number(a.urcare) || 0), 0);
+    const ceaMaiLunga = lista.reduce((m, a) => (Number(a.km) > Number(m.km) ? a : m), lista[0]);
+
+    const cifre = [
+      [numar(totalKm, 1), "km alergați"],
+      [numar(lista.length), "alergări"],
+      [numar(Math.round(totalTimp / 3600)), "ore în mișcare"],
+      [numar(totalUrcare), "m urcare"],
+      [numar(Number(ceaMaiLunga.km), 1), "km, cea mai lungă"],
+    ];
+    $("#alergari-cifre").innerHTML = cifre
+      .map(([valoare, eticheta]) => `<div class="alergari__cifra"><dt>${text(eticheta)}</dt><dd>${text(valoare)}</dd></div>`)
+      .join("");
+
+    // Kilometri pe lună
+    const luni = ["ian", "feb", "mar", "apr", "mai", "iun", "iul", "aug", "sep", "oct", "nov", "dec"];
+    const peLuna = new Array(12).fill(0);
+    lista.forEach((a) => {
+      const l = Number(String(a.data).slice(5, 7)) - 1;
+      if (l >= 0 && l < 12) peLuna[l] += Number(a.km);
+    });
+    const maxim = Math.max(...peLuna, 1);
+    const lunaTop = peLuna.indexOf(Math.max(...peLuna));
+    const grafic = $("#alergari-luni");
+    grafic.setAttribute(
+      "aria-label",
+      "Kilometri pe lună: " + peLuna.map((km, i) => `${luni[i]} ${numar(km, 0)}`).join(", ")
+    );
+    grafic.innerHTML = peLuna
+      .map(
+        (km, i) => `
+        <div class="alergari__luna${i === lunaTop ? " alergari__luna--top" : ""}${km ? "" : " alergari__luna--goala"}" style="--h:${(km / maxim).toFixed(3)};--k:${i}">
+          <span class="alergari__luna-km">${km ? numar(km, 0) : ""}</span>
+          <span class="alergari__bara"></span>
+          <span class="alergari__luna-nume">${luni[i]}</span>
+        </div>`
+      )
+      .join("");
+
+    // Cardurile cu trasee
+    const sir = $("#alergari-sir");
+    sir.innerHTML = lista
+      .map((a, i) => {
+        const d = curat(a.traseu) ? "M" + curat(a.traseu).replace(/,/g, "L") : "";
+        const link = curat(a.id) ? `https://www.strava.com/activities/${encodeURIComponent(curat(a.id))}` : "";
+        const eticheta = link ? "a" : "div";
+        const atribute = link ? ` href="${escapa(link)}" target="_blank" rel="noopener"` : "";
+        return `
+        <li class="alergare" style="--k:${Math.min(i, 6)}">
+          <${eticheta} class="alergare__card"${atribute}>
+            <div class="alergare__harta">
+              ${d ? `<svg viewBox="-14 -14 228 228" aria-hidden="true"><path class="alergare__urma" d="${escapa(d)}"/><path class="alergare__linie" d="${escapa(d)}" pathLength="1"/></svg>` : ""}
+              <span class="alergare__km">${numar(Number(a.km), 1)} <small>km</small></span>
+            </div>
+            <div class="alergare__text">
+              <b>${text(a.nume)}</b>
+              <span>${text(dataScurta(a.data))}</span>
+            </div>
+            <dl class="alergare__date">
+              <div><dt>Ritm</dt><dd>${text(ritm(Number(a.timp), Number(a.km)))}</dd></div>
+              <div><dt>Timp</dt><dd>${text(durata(Number(a.timp) || 0))}</dd></div>
+              <div><dt>Urcare</dt><dd>${numar(Number(a.urcare) || 0)} m</dd></div>
+            </dl>
+          </${eticheta}>
+        </li>`;
+      })
+      .join("");
+
+    // Săgețile derulează șirul de carduri
+    const pas = () => {
+      const card = sir.querySelector(".alergare");
+      return card ? (card.offsetWidth + 16) * Math.max(1, Math.floor(sir.clientWidth / (card.offsetWidth + 16))) : 300;
+    };
+    const inapoi = $("#alergari-inapoi");
+    const inainte = $("#alergari-inainte");
+    const actualizeaza = () => {
+      inapoi.disabled = sir.scrollLeft <= 4;
+      inainte.disabled = sir.scrollLeft + sir.clientWidth >= sir.scrollWidth - 4;
+    };
+    inapoi.addEventListener("click", () => sir.scrollBy({ left: -pas(), behavior: miscareRedusa ? "auto" : "smooth" }));
+    inainte.addEventListener("click", () => sir.scrollBy({ left: pas(), behavior: miscareRedusa ? "auto" : "smooth" }));
+    sir.addEventListener("scroll", actualizeaza, { passive: true });
+    window.addEventListener("resize", actualizeaza);
+    actualizeaza();
+
+    // Traseele și barele se desenează când blocul intră pe ecran
+    if ("IntersectionObserver" in window && !miscareRedusa) {
+      const vedere = new IntersectionObserver(
+        (intrari) => {
+          intrari.forEach((intrare) => {
+            if (!intrare.isIntersecting) return;
+            intrare.target.classList.add("e-vizibil");
+            vedere.unobserve(intrare.target);
+          });
+        },
+        { threshold: 0.2 }
+      );
+      vedere.observe(grafic);
+      vedere.observe(sir);
+    } else {
+      grafic.classList.add("e-vizibil");
+      sir.classList.add("e-vizibil");
+    }
   }
 
   function afiseazaContact() {

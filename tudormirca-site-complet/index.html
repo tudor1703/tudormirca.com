@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap">
 
   <!-- ?v=... obligă browserele să ia versiunea nouă. Schimbă numărul când modifici fișierul. -->
-  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="site.css?v=7">
   <link rel="stylesheet" href="intro.css?v=2">
 
   <!-- data.js primul: celelalte scripturi citesc conținutul din el -->
   <script src="data.js" defer></script>
   <script src="intro.js?v=2" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
-  <script src="site.js?v=5" defer></script>
+  <script src="site.js?v=6" defer></script>
 </head>
 <body>
   <a class="sari-la-continut" href="#continut">Sari la conținut</a>
@@ -68,6 +68,7 @@
     <symbol id="i-anterior" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 12 20 6.2v11.6z"/><path d="M3.5 12 12 6.2v11.6z"/></symbol>
     <symbol id="i-urmator" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 12 4 6.2v11.6z"/><path d="M20.5 12 12 6.2v11.6z"/></symbol>
     <symbol id="i-spotify" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.15a.66.66 0 0 1-.9.22c-2.48-1.51-5.6-1.86-9.27-1.02a.65.65 0 1 1-.29-1.28c4.02-.92 7.47-.52 10.25 1.18.31.19.4.6.21.9zm1.28-2.86a.82.82 0 0 1-1.13.27c-2.84-1.75-7.17-2.25-10.53-1.23a.82.82 0 0 1-.48-1.57c3.84-1.16 8.6-.6 11.87 1.4.39.24.51.75.27 1.13zm.11-2.98C14.8 8.8 9.2 8.6 5.95 9.6a.98.98 0 1 1-.57-1.88c3.73-1.13 9.92-.91 13.83 1.41a.98.98 0 0 1-1.02 1.68z"/></symbol>
+    <symbol id="i-strava" viewBox="0 0 24 24" fill="currentColor"><path d="M15.39 17.94 13.3 13.82h-3.07L15.39 24l5.15-10.18h-3.07M10.21 0 3.24 13.82h4.1l2.87-5.5 2.86 5.5h4.08z"/></symbol>
     <symbol id="i-unda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></symbol>
   </svg>
 
@@ -240,12 +241,13 @@
       </div>
     </section>
 
-    <!-- DINCOLO DE MUNCĂ: muzica pe care o ascult (Top Songs din Spotify, în data.js → dincolo) -->
+    <!-- DINCOLO DE MUNCĂ: muzica pe care o ascult (Spotify) și alergările mele (Strava), din data.js → dincolo -->
     <section class="sectiune" id="dincolo" aria-labelledby="titlu-dincolo">
       <header class="sectiune__antet">
         <h2 id="titlu-dincolo" class="titlu-split">Dincolo de muncă</h2>
         <p class="dincolo__text" id="dincolo-text" data-apare></p>
       </header>
+      <h3 class="dincolo__subtitlu" id="muzica-subtitlu" data-apare><svg class="iconita dincolo__icon-spotify" aria-hidden="true"><use href="#i-spotify"></use></svg>Ce ascult</h3>
       <div class="muzica" id="muzica" data-apare>
         <div class="muzica__scena" id="muzica-scena" role="group" aria-roledescription="carusel" aria-label="Piesele mele preferate" tabindex="0">
           <ol class="muzica__coperti" id="muzica-coperti"></ol>
@@ -273,6 +275,31 @@
         <!-- Playerul oficial Spotify apare sub butoane după ce pornești o piesă -->
         <div class="muzica__player" id="muzica-player">
           <div class="muzica__embed" id="muzica-embed"><div id="muzica-embed-tinta"></div></div>
+        </div>
+      </div>
+
+      <!-- Alergările mele din Strava (data.js → dincolo.alergari) -->
+      <div class="alergari" id="alergari">
+        <h3 class="dincolo__subtitlu" data-apare><svg class="iconita dincolo__icon-strava" aria-hidden="true"><use href="#i-strava"></use></svg><span id="alergari-titlu">Cât alerg</span></h3>
+        <p class="alergari__text" id="alergari-text" data-apare></p>
+        <dl class="alergari__cifre" id="alergari-cifre" data-apare></dl>
+        <div class="alergari__luni" id="alergari-luni" role="img" data-apare></div>
+        <div class="alergari__sir-cutie" data-apare>
+          <ol class="alergari__sir" id="alergari-sir" aria-label="Alergările mele"></ol>
+        </div>
+        <div class="alergari__jos" data-apare>
+          <div class="muzica__butoane">
+            <button class="muzica__buton" type="button" id="alergari-inapoi" aria-label="Alergările mai noi">
+              <svg class="iconita alergari__sageata-stanga" aria-hidden="true"><use href="#i-dreapta"></use></svg>
+            </button>
+            <button class="muzica__buton" type="button" id="alergari-inainte" aria-label="Alergările mai vechi">
+              <svg class="iconita" aria-hidden="true"><use href="#i-dreapta"></use></svg>
+            </button>
+          </div>
+          <a class="muzica__spotify alergari__profil" id="alergari-profil" href="#" target="_blank" rel="noopener">
+            <svg class="iconita dincolo__icon-strava" aria-hidden="true"><use href="#i-strava"></use></svg>
+            <span>Profilul meu pe Strava</span>
+          </a>
         </div>
       </div>
     </section>
