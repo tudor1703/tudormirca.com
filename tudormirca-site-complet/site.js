@@ -25,7 +25,7 @@
   const contact = DATE_SITE.contact || {};
   const skills = Array.isArray(DATE_SITE.skills) ? DATE_SITE.skills : [];
   const experienta = Array.isArray(DATE_SITE.experienta) ? DATE_SITE.experienta : [];
-  const proiecte = Array.isArray(DATE_SITE.proiecte) ? DATE_SITE.proiecte : []; // „Creații de ale mele”
+  const proiecte = Array.isArray(DATE_SITE.proiecte) ? DATE_SITE.proiecte : []; // „Creațiile mele”
   const parcurs = Array.isArray(DATE_SITE.parcurs) ? DATE_SITE.parcurs : [];
   const universitate = DATE_SITE.universitate || {};
   const cursuri = Array.isArray(DATE_SITE.cursuri) ? DATE_SITE.cursuri : [];
@@ -922,7 +922,7 @@
       return;
     }
     const info = dincolo.alergari || {};
-    $("#alergari-titlu").textContent = curat(info.titlu) || "Cât alerg";
+    $("#alergari-titlu").textContent = curat(info.titlu) || "În mișcare";
     const descriere = $("#alergari-text");
     descriere.innerHTML = text(info.text);
     descriere.hidden = !curat(info.text);

@@ -126,6 +126,45 @@ const DATE = {
      ------------------------------------------------------------------------ */
   proiecte: [
     {
+      titlu: "Hora Play · Rockstar-ul Moldovei",
+      categorie: "Design",
+      taguri: ["UI/UX Design", "Graphic Design"],
+      data: "Dec 2026",
+      imagine: "universitate/hora-play/img/coperta.jpg",
+      alt: "Coperta prezentării: titlul Hora Play lângă logo, o horă de dansatori colorați în jurul unui buton play",
+      descriere: "Slide-urile pentru Hora Play, un studio de jocuri video din Moldova: dogma, fundația, piața, Customer Journey Map și brandbook-ul.",
+      linkuri: [
+        { text: "Deschide în Figma", url: "https://www.figma.com/design/Hwj2kUyqyq7HETEHbcXrjb/Untitled?node-id=0-1" },
+        { text: "Vezi prezentarea", url: "universitate/hora-play/" },
+      ],
+    },
+    {
+      titlu: "Camera de producție",
+      categorie: "Design",
+      taguri: ["Web Design", "3D Modeling"],
+      data: "Nov 2026",
+      imagine: "universitate/camera-productie/img/coperta.jpg",
+      alt: "Cameră de producție echipată cu matte box, follow focus, monitor și microfon",
+      descriere: "Macheta paginii interactive despre camera de producție și accesoriile ei, cu o cameră 3D modelată în Blender.",
+      linkuri: [
+        { text: "Deschide în Figma", url: "https://www.figma.com/design/Hwj2kUyqyq7HETEHbcXrjb/Untitled?node-id=12-458" },
+        { text: "Vezi pagina", url: "universitate/camera-productie/" },
+      ],
+    },
+    {
+      titlu: "Omul care aleargă · Ruta Nr. 20",
+      categorie: "Design",
+      taguri: ["Web Design", "Content Creation"],
+      data: "Nov 2026",
+      imagine: "universitate/omul-care-alearga/img/coperta.jpg",
+      alt: "Silueta unui om care aleargă, desenată cu roșu pe străzile Chișinăului",
+      descriere: "Macheta prezentării despre un traseu de 20 km prin Chișinău care desenează pe hartă silueta unui om care aleargă (GPS art).",
+      linkuri: [
+        { text: "Deschide în Figma", url: "https://www.figma.com/design/SqsOybxH4iWcS2s6UOzsxb/Untitled?node-id=6-484" },
+        { text: "Vezi prezentarea", url: "universitate/omul-care-alearga/" },
+      ],
+    },
+    {
       titlu: "16 Zile. 16 Voci.",
       categorie: "Design",
       taguri: ["Graphic Design", "Content Creation"],
@@ -449,7 +488,7 @@ const DATE = {
        și forma traseului (puncte „x y” într-un pătrat 0–200; fără coordonate GPS reale,
        iar primii și ultimii 400 m sunt tăiați, ca să nu se vadă de unde pornesc). */
     alergari: {
-      titlu: "Cât alerg",
+      titlu: "În mișcare",
       text: "Alergările mele din 2026, de pe Strava.",
       profil: "https://www.strava.com/athletes/173058521",
       lista: [
