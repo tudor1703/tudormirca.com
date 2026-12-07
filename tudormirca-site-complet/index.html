@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap">
 
   <!-- ?v=... obligă browserele să ia versiunea nouă. Schimbă numărul când modifici fișierul. -->
-  <link rel="stylesheet" href="site.css?v=7">
+  <link rel="stylesheet" href="site.css?v=8">
   <link rel="stylesheet" href="intro.css?v=2">
 
   <!-- data.js primul: celelalte scripturi citesc conținutul din el -->
   <script src="data.js" defer></script>
   <script src="intro.js?v=2" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
-  <script src="site.js?v=6" defer></script>
+  <script src="site.js?v=7" defer></script>
 </head>
 <body>
   <a class="sari-la-continut" href="#continut">Sari la conținut</a>
@@ -301,6 +301,18 @@
             <span>Profilul meu pe Strava</span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- UNDE SUNT: glob interactiv, punctul albastru e Moldova -->
+    <section class="sectiune glob-sectiune" id="unde" aria-labelledby="titlu-unde">
+      <header class="sectiune__antet">
+        <h2 id="titlu-unde" class="titlu-split">De aici lucrez</h2>
+        <p class="dincolo__text" data-apare>Chișinău, Republica Moldova. Lucrez cu oameni de oriunde. Trage de glob ca să-l învârți.</p>
+      </header>
+      <div class="glob" id="glob" data-apare>
+        <canvas id="glob-canvas" role="img" aria-label="Glob interactiv. Punctul albastru arată Republica Moldova, unde mă aflu."></canvas>
+        <span class="glob__eticheta" id="glob-eticheta" aria-hidden="true"><i></i>Moldova · aici sunt</span>
       </div>
     </section>
 

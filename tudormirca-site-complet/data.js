@@ -94,12 +94,12 @@ const DATE = {
      calitatea. Fără secvență, timeline-ul arată creațiile.
      ------------------------------------------------------------------------ */
   secventa: [
-    { eticheta: "Acasă", media: "assets/studio/trezire.mp4", secunde: 5.87 },
-    { eticheta: "Pe drum", media: "assets/studio/drum-spre-universitate.mp4", secunde: 4.1 },
-    { eticheta: "Universitate", media: "assets/studio/lucru.mp4", secunde: 4.8 },
-    { eticheta: "Pe drum", media: "assets/studio/drum-spre-casa.mp4", secunde: 4.1 },
-    { eticheta: "Acasă", media: "assets/studio/lucru.mp4", secunde: 4.8 },
-    { eticheta: "Acasă", media: "assets/studio/culcare.mp4", secunde: 5.87 },
+    { eticheta: "Acasă", media: "assets/studio/trezire.mp4", secunde: 3.5 },
+    { eticheta: "Pe drum", media: "assets/studio/drum-spre-universitate.mp4", secunde: 2.6 },
+    { eticheta: "Universitate", media: "assets/studio/lucru.mp4", secunde: 2.4 },
+    { eticheta: "Pe drum", media: "assets/studio/drum-spre-casa.mp4", secunde: 2.6 },
+    { eticheta: "Acasă", media: "assets/studio/lucru.mp4", secunde: 2.4 },
+    { eticheta: "Acasă", media: "assets/studio/culcare.mp4", secunde: 3.5 },
   ],
 
   /* ------------------------------------------------------------------------
@@ -245,6 +245,20 @@ const DATE = {
        link        opțional: site-ul instituției
      ------------------------------------------------------------------------ */
   parcurs: [
+    {
+      tip: "Freelance",
+      nume: "Montaj video, ca freelancer",
+      oras: "Chișinău",
+      perioada: "2026 – prezent",
+      detalii: "Video editor · proiecte pentru companii din Moldova",
+      descriere:
+        "Montez videouri pentru companii din Moldova: clipuri de prezentare, reclame și conținut pentru social media, de la materialul brut până la varianta finală.",
+      puncte: [
+        "Montaj, ritm și poveste pentru clipuri de prezentare și reclame",
+        "Color grading și sunet pentru varianta finală, adaptată pentru fiecare rețea socială",
+      ],
+      hardSkills: ["Video Editing", "Color Grading", "Sound Design"],
+    },
     {
       tip: "Organizație",
       nume: "AIESEC Chișinău",

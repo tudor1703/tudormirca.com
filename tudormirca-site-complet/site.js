@@ -1056,6 +1056,175 @@
     }
   }
 
+  /* ------------------------------------------------------------------------
+     8d. GLOBUL: puncte pe uscat (assets/glob-puncte.json), punct albastru
+     pe Moldova. Se învârte cu mouse-ul sau cu degetul, apoi revine încet
+     la Moldova. Desenează doar cât timp e pe ecran.
+     ------------------------------------------------------------------------ */
+  function initGlob() {
+    const cutie = $("#glob");
+    const canvas = $("#glob-canvas");
+    if (!cutie || !canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const eticheta = $("#glob-eticheta");
+    const MOLDOVA = { lat: 47.0, lon: 28.5 };
+    const rad = Math.PI / 180;
+    let puncte = null; // [lat, lon, lat, lon, ...]
+    let vedere = { lat: MOLDOVA.lat - 12, lon: MOLDOVA.lon - 40 }; // pornește puțin rotit, apoi „ajunge” la Moldova
+    let viteza = { lat: 0, lon: 0 };
+    let trage = null;
+    let ultimaAtingere = -1e9;
+    let vizibil = false;
+    let cadru = 0;
+    let marime = 0;
+    let dpr = 1;
+
+    function dimensiune() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      marime = cutie.clientWidth;
+      canvas.width = Math.round(marime * dpr);
+      canvas.height = Math.round(marime * dpr);
+    }
+
+    function proiecteaza(lat, lon) {
+      const f = lat * rad, l = (lon - vedere.lon) * rad, c = vedere.lat * rad;
+      const cf = Math.cos(f), sf = Math.sin(f);
+      return [cf * Math.sin(l), sf * Math.cos(c) - cf * Math.sin(c) * Math.cos(l), sf * Math.sin(c) + cf * Math.cos(c) * Math.cos(l)];
+    }
+
+    function deseneaza(timp) {
+      const W = canvas.width, R = W * 0.46, cx = W / 2, cy = W / 2;
+      ctx.clearRect(0, 0, W, W);
+      // sfera
+      const g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
+      g.addColorStop(0, "#1b1c24");
+      g.addColorStop(1, "#08080b");
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.lineWidth = 1.2 * dpr;
+      ctx.strokeStyle = "rgba(255,107,44,0.35)";
+      ctx.stroke();
+      // uscatul, ca puncte
+      if (puncte) {
+        const r0 = Math.max(1, W / 520);
+        for (let i = 0; i < puncte.length; i += 2) {
+          const [x, y, z] = proiecteaza(puncte[i], puncte[i + 1]);
+          if (z <= 0) continue;
+          ctx.globalAlpha = 0.25 + z * 0.65;
+          ctx.fillStyle = z > 0.55 ? "#ffb38a" : "#ff8a4c";
+          ctx.beginPath();
+          ctx.arc(cx + x * R, cy - y * R, r0 * (0.6 + z * 0.7), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      // Moldova: punctul albastru care pulsează
+      const [mx, my, mz] = proiecteaza(MOLDOVA.lat, MOLDOVA.lon);
+      if (mz > 0) {
+        const px = cx + mx * R, py = cy - my * R;
+        const puls = miscareRedusa ? 0.5 : (timp / 1600) % 1;
+        ctx.beginPath();
+        ctx.arc(px, py, (8 + puls * 26) * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(59,130,246,${0.45 * (1 - puls) * mz})`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, 6.5 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = "#3b82f6";
+        ctx.shadowColor = "rgba(59,130,246,0.9)";
+        ctx.shadowBlur = 16 * dpr;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 2 * dpr;
+        ctx.strokeStyle = "#fff";
+        ctx.stroke();
+      }
+      eticheta.style.opacity = mz > 0.35 ? "1" : "0";
+      eticheta.style.transform = `translate(${((cx + mx * R) / dpr).toFixed(1)}px, ${((cy - my * R) / dpr).toFixed(1)}px)`;
+    }
+
+    function pas(timp) {
+      cadru = 0;
+      if (!vizibil) return;
+      if (!trage) {
+        vedere.lon += viteza.lon;
+        vedere.lat += viteza.lat;
+        viteza.lon *= 0.94;
+        viteza.lat *= 0.94;
+        // după o pauză, globul revine încet la Moldova
+        if (timp - ultimaAtingere > 2200 && Math.abs(viteza.lon) + Math.abs(viteza.lat) < 0.05) {
+          let d = ((MOLDOVA.lon - vedere.lon + 540) % 360) - 180;
+          vedere.lon += d * 0.035;
+          vedere.lat += (MOLDOVA.lat - vedere.lat) * 0.035;
+        }
+      }
+      vedere.lat = Math.max(-75, Math.min(75, vedere.lat));
+      deseneaza(timp);
+      cadru = requestAnimationFrame(pas);
+    }
+    const porneste = () => {
+      if (!cadru && vizibil) cadru = requestAnimationFrame(pas);
+    };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      trage = { x: e.clientX, y: e.clientY };
+      viteza = { lat: 0, lon: 0 };
+      canvas.setPointerCapture(e.pointerId);
+      cutie.classList.add("se-trage");
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!trage) return;
+      const k = 180 / (marime * 1.15);
+      const dx = (e.clientX - trage.x) * k, dy = (e.clientY - trage.y) * k;
+      vedere.lon -= dx;
+      vedere.lat += dy;
+      viteza = { lon: -dx, lat: dy };
+      trage = { x: e.clientX, y: e.clientY };
+      ultimaAtingere = performance.now();
+    });
+    const gata = () => {
+      trage = null;
+      ultimaAtingere = performance.now();
+      cutie.classList.remove("se-trage");
+    };
+    canvas.addEventListener("pointerup", gata);
+    canvas.addEventListener("pointercancel", gata);
+
+    dimensiune();
+    window.addEventListener("resize", () => {
+      dimensiune();
+      if (!cadru) deseneaza(performance.now());
+    });
+
+    const incarca = () => {
+      if (puncte) return;
+      puncte = [];
+      fetch("assets/glob-puncte.json")
+        .then((r) => r.json())
+        .then((date) => {
+          puncte = Array.isArray(date) ? date : [];
+        })
+        .catch(() => {});
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        ([intrare]) => {
+          vizibil = intrare.isIntersecting;
+          if (vizibil) {
+            incarca();
+            porneste();
+          }
+        },
+        { rootMargin: "200px 0px" }
+      ).observe(cutie);
+    } else {
+      vizibil = true;
+      incarca();
+      porneste();
+    }
+  }
+
   function afiseazaContact() {
     const { email, lista, cv } = retele();
     $("#titlu-contact").innerHTML = text(contact.titlu || "Hai să lucrăm împreună");
@@ -1094,6 +1263,7 @@
   afiseazaParcurs();
   afiseazaExperienta();
   afiseazaDincolo();
+  initGlob();
   afiseazaContact();
 
   // Titlurile de secțiune, despărțite în cuvinte
@@ -1322,7 +1492,11 @@
   function sincronizeaza(video, local, fortat) {
     const d = video.duration;
     if (!d || !Number.isFinite(d)) return;
-    const tinta = local % d;
+    // Clipul mai lung decât locul lui pe timeline rulează mai repede, ca să se vadă întreg
+    const segment = segmente[clipActiv];
+    const ritm = segment && segment.secunde > 0 && d > segment.secunde + 0.05 ? Math.min(2.5, d / segment.secunde) : 1;
+    if (Math.abs(video.playbackRate - ritm) > 0.01) video.playbackRate = ritm;
+    const tinta = (local * ritm) % d;
     let dif = Math.abs(video.currentTime - tinta);
     dif = Math.min(dif, d - dif); // la reluarea buclei, 0 și finalul sunt vecine
     if (fortat || dif > 0.35) {
